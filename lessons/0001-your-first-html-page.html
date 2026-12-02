@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 1 · Your first HTML page</title>
+  <link rel="stylesheet" href="../assets/course.css">
+  <script src="../assets/quiz.js" defer></script>
+  <script src="../assets/html-checker.js" defer></script>
+</head>
+<body>
+<main>
+  <p class="kicker">Lesson 1 · HTML</p>
+  <h1>Your first HTML page</h1>
+  <p class="lede">You'll hand-write the bare skeleton of your <code>/about</code> page. There's no styling yet: it will look like a 1995 web page, and that's the point.</p>
+  <div class="meta"><span>~30 minutes</span><span>Builds: <code>handbuilt/about.html</code></span><span>Primary source: MDN</span></div>
+
+  <div class="win"><b>Today's win:</b> a real file in your repo that opens in your browser and passes 11 automatic checks. Every React component you'll ever review renders exactly this kind of structure.</div>
+
+  <h2>Why start here</h2>
+  <p>Agents write React, but React's job is to <em>produce HTML</em>. When you review an agent's pull request, you're asking whether the HTML it produces is right. If you can't tell good HTML from bad, you can't review the PR. So we start with the thing underneath everything.</p>
+
+  <h2>Elements, tags, attributes</h2>
+  <p>An HTML page is made of <strong>elements</strong>. Most elements have an opening tag, some content and a closing tag:<sup><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Basic_HTML_syntax#anatomy_of_an_html_element">[1]</a></sup></p>
+<pre><code>&lt;p&gt;Open to ML and data roles.&lt;/p&gt;
+ ↑ opening tag   content     ↑ closing tag (note the /)</code></pre>
+  <p>Extra information goes inside the opening tag as <strong>attributes</strong>, written <code>name="value"</code>. A link needs to know where it goes:</p>
+<pre><code>&lt;a href="https://github.com/Abhinawap"&gt;GitHub&lt;/a&gt;</code></pre>
+  <p>Elements sit <em>inside</em> other elements (nesting), and they must close in reverse order, like brackets: open <code>&lt;p&gt;&lt;strong&gt;</code>, close <code>&lt;/strong&gt;&lt;/p&gt;</code>.<sup><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Basic_HTML_syntax#nesting_elements">[2]</a></sup> A few elements, called <strong>void elements</strong>, can't contain anything, so they have no closing tag. <code>&lt;img&gt;</code> is the one you'll use today.<sup><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Basic_HTML_syntax#void_elements">[3]</a></sup></p>
+
+  <h2>The skeleton every page needs</h2>
+  <p>This is the smallest complete page MDN shows:<sup><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Basic_HTML_syntax#anatomy_of_an_html_document">[4]</a></sup></p>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;title&gt;My test page&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;p&gt;This is my page&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+  <ul>
+    <li><code>&lt;!doctype html&gt;</code>: a historical leftover that must come first. Leave it out and browsers switch to an old compatibility mode.</li>
+    <li><code>&lt;html lang="en"&gt;</code>: wraps everything. <code>lang</code> tells screen readers which language to pronounce.</li>
+    <li><code>&lt;head&gt;</code>: information <em>about</em> the page that visitors don't see. <code>charset="utf-8"</code> makes every alphabet display correctly, and <code>&lt;title&gt;</code> is the browser-tab text.</li>
+    <li><code>&lt;body&gt;</code>: everything visitors actually see.</li>
+  </ul>
+
+  <h2>Landmarks: header, nav, main, footer</h2>
+  <p>Inside <code>&lt;body&gt;</code>, you divide the page by <em>what each part does</em>, not by how it looks. HTML has dedicated elements for this, called <strong>landmarks</strong>. Screen readers use them to jump around ("go to main content"). You could build any layout from anonymous boxes, but MDN's rule is <em>use the right element for the right job</em>.<sup><a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Structuring_documents">[5]</a></sup></p>
+  <p>Here's your <code>/about</code> mockup, sorted into landmarks:</p>
+  <div class="regions">
+    <div><span>PINAKASAKTI wordmark</span><code>&lt;header&gt;</code></div>
+    <div><span>WORK · EXPERIENCE · ABOUT</span><code>&lt;nav&gt;</code> inside the header</div>
+    <div class="r-main"><span>"Hello." · bio · contact links · portrait</span><code>&lt;main&gt;</code> (one per page)</div>
+    <div><span>© 2026 fine-print strip</span><code>&lt;footer&gt;</code></div>
+  </div>
+  <p>Inside <code>&lt;main&gt;</code>, use <code>&lt;h1&gt;</code> for the page's single main heading ("Hello."), <code>&lt;h2&gt;</code> for sub-headings ("Contact"), <code>&lt;p&gt;</code> for paragraphs, <code>&lt;a&gt;</code> for links and <code>&lt;img&gt;</code> for the portrait.</p>
+  <p>Two attributes you need today:</p>
+  <ul>
+    <li><code>&lt;img src="portrait.jpg" alt="…"&gt;</code>: <code>alt</code> is the text read aloud to blind visitors, and shown when the image fails to load.<sup><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img">[6]</a></sup> You don't have the photo yet, so you'll <em>see</em> your alt text in the browser. That's a free demo of why it matters.</li>
+    <li><code>&lt;a href="mailto:you@example.com"&gt;</code>: a <code>mailto:</code> link opens the visitor's email app.<sup><a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/a">[7]</a></sup></li>
+  </ul>
+
+  <h2>Check yourself before building</h2>
+  <p>Answer from memory, without scrolling up. Retrieving the answer is what makes it stick.</p>
+  <div class="quiz" data-quiz='[
+    {"q":"Which element holds everything visitors actually see?","options":["the head element","the body element","the meta element"],"answer":1,"why":"<head> holds information about the page (title, charset). <body> holds the visible content."},
+    {"q":"What makes <img> a void element?","options":["It cannot contain any content","It needs a closing tag","It must sit inside head"],"answer":0,"why":"Void elements cannot contain content, so they have no closing tag."},
+    {"q":"Where do the PINAKASAKTI wordmark and nav links belong?","options":["inside the footer element","inside the main element","inside the header element"],"answer":2,"why":"Site-wide branding and navigation go in <header>. <main> is only this page’s unique content."},
+    {"q":"Why does the portrait need alt text?","options":["It makes the image load much faster","It describes the image to screen readers","It sets the image size on screen"],"answer":1,"why":"alt is read aloud by screen readers and shown when the image fails to load."}
+  ]'></div>
+
+  <h2>Build it</h2>
+  <p><strong>Type it, don't paste it.</strong> Typing the tags yourself is the exercise, and copy-paste skips the learning.</p>
+  <ol class="task">
+    <li>From the repo root: <code>mkdir -p handbuilt &amp;&amp; code handbuilt/about.html</code></li>
+    <li>Type the skeleton: doctype, <code>&lt;html lang="en"&gt;</code>, a <code>&lt;head&gt;</code> with charset and a title like <code>About · PINAKASAKTI</code>, and an empty <code>&lt;body&gt;</code>.</li>
+    <li>In the body, add a <code>&lt;header&gt;</code> containing the text <code>PINAKASAKTI</code> and a <code>&lt;nav&gt;</code> with three links: <code>href="/"</code> (Work), <code>href="/experience"</code> (Experience) and <code>href="/about"</code> (About).</li>
+    <li>Add <code>&lt;main&gt;</code> with: an <code>&lt;h1&gt;</code> "Hello.", a <code>&lt;p&gt;</code> with two lines of real bio, an <code>&lt;h2&gt;</code> "Contact", links for email (<code>mailto:</code>), LinkedIn, GitHub and your CV, and <code>&lt;img src="portrait.jpg" alt="…"&gt;</code> with honest alt text describing the photo you plan to take.</li>
+    <li>Add a <code>&lt;footer&gt;</code> <em>after</em> <code>&lt;/main&gt;</code> with <code>© 2026 PINAKASAKTI</code>.</li>
+    <li>Open it in your browser: <code>cd handbuilt &amp;&amp; explorer.exe about.html</code>. Ugly, unstyled and correct is the goal.</li>
+    <li>Paste your whole file below and press the button. Fix anything marked ✗.</li>
+  </ol>
+
+  <div class="checker" data-rules="lesson1"></div>
+  <script>
+    window.CHECKER_RULES = window.CHECKER_RULES || {};
+    const hrefs = (d) => [...d.querySelectorAll("nav a")].map((a) => a.getAttribute("href"));
+    window.CHECKER_RULES.lesson1 = [
+      { label: "Starts with <!doctype html>", test: (d, raw) => /^\s*<!doctype html>/i.test(raw) },
+      { label: "<html> has a lang attribute", test: (d) => d.documentElement.getAttribute("lang") },
+      { label: "<head> declares charset utf-8", test: (d) => /utf-8/i.test(d.head.querySelector("meta[charset]")?.getAttribute("charset") || "") },
+      { label: "Page has a non-empty <title>", test: (d) => d.title.trim().length > 0 },
+      { label: "<header> contains the PINAKASAKTI wordmark", test: (d) => d.querySelector("header")?.textContent.includes("PINAKASAKTI") },
+      { label: "<nav> links to /, /experience and /about", test: (d) => ["/", "/experience", "/about"].every((h) => hrefs(d).includes(h)) },
+      { label: "Exactly one <main>", test: (d) => d.querySelectorAll("main").length === 1 },
+      { label: "Exactly one <h1>, inside <main>", test: (d) => d.querySelectorAll("h1").length === 1 && d.querySelector("main h1") },
+      { label: "Portrait <img> inside <main> has non-empty alt text", test: (d) => [...d.querySelectorAll("main img")].some((i) => (i.getAttribute("alt") || "").trim().length > 3) },
+      { label: "A mailto: link for email", test: (d) => d.querySelector('a[href^="mailto:"]') },
+      { label: "<footer> exists and sits outside <main>", test: (d) => d.querySelector("footer") && !d.querySelector("main footer") },
+    ];
+  </script>
+
+  <h2>Reviewer's eye</h2>
+  <p>An agent opened a PR with this <code>/about</code> markup. Find three problems before opening the answer. This is the job you're training for.</p>
+<pre><code>&lt;div class="top"&gt;PINAKASAKTI&lt;/div&gt;
+&lt;main&gt;
+  &lt;h1&gt;Hello.&lt;/h1&gt;
+  &lt;h1&gt;Contact&lt;/h1&gt;
+  &lt;img src="portrait.jpg"&gt;
+&lt;/main&gt;</code></pre>
+  <details><summary>Show the answer</summary>
+    <ol>
+      <li>The wordmark is in an anonymous <code>&lt;div&gt;</code> instead of <code>&lt;header&gt;</code>, so screen readers can't find the site header.</li>
+      <li>Two <code>&lt;h1&gt;</code>s. "Contact" is a sub-section, so it should be <code>&lt;h2&gt;</code>.</li>
+      <li>The <code>&lt;img&gt;</code> has no <code>alt</code>, so blind visitors hear nothing useful, or just the filename.</li>
+    </ol>
+    <p>Next time you write a ticket for a page, add the line <em>"Uses header/nav/main/footer landmarks, one h1, alt text on every image."</em> You just wrote your first review checklist item.</p>
+  </details>
+
+  <div class="source"><b>Read next (primary source):</b> <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Basic_HTML_syntax">MDN: Basic HTML syntax</a>, about 20 minutes. It covers the same ground in more depth, with live examples you can edit. Then skim <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Structuring_documents">MDN: Structuring documents</a> for landmarks.<br>
+  Quick reference: <a href="../reference/html-page-skeleton.html">HTML page skeleton cheat sheet</a>.</div>
+
+  <p class="ask">Stuck, or something didn't click? Ask your teacher (Claude) in the session. Questions like "why does the doctype exist?" or "what if I put nav outside header?" are exactly what it's for. When all 11 checks pass, say so and we'll record it.</p>
+
+  <footer class="nav"><span>Lesson 1 of the HTML/CSS block</span><span>Next: Lesson 2, CSS: making it look like the mockup (coming)</span></footer>
+</main>
+</body>
+</html>

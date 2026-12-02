@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reference · HTML page skeleton</title>
+  <link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<main>
+  <p class="kicker">Reference · HTML</p>
+  <h1>HTML page skeleton</h1>
+  <p class="lede">The structure every page on the site starts from. From <a href="../lessons/0001-your-first-html-page.html">Lesson 1</a>.</p>
+
+  <h3>The skeleton</h3>
+<pre><code>&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;title&gt;Page · PINAKASAKTI&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;header&gt;
+      PINAKASAKTI
+      &lt;nav&gt;
+        &lt;a href="/"&gt;Work&lt;/a&gt;
+        &lt;a href="/experience"&gt;Experience&lt;/a&gt;
+        &lt;a href="/about"&gt;About&lt;/a&gt;
+      &lt;/nav&gt;
+    &lt;/header&gt;
+    &lt;main&gt;
+      &lt;h1&gt;One per page&lt;/h1&gt;
+      &lt;h2&gt;Sub-sections&lt;/h2&gt;
+      &lt;p&gt;Paragraph&lt;/p&gt;
+      &lt;img src="file.jpg" alt="What the image shows"&gt;
+    &lt;/main&gt;
+    &lt;footer&gt;© 2026 PINAKASAKTI&lt;/footer&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+  <h3>Rules of thumb</h3>
+  <ul>
+    <li><code>&lt;head&gt;</code> is <em>about</em> the page; <code>&lt;body&gt;</code> is what visitors see.</li>
+    <li>Close tags in reverse order of opening. Void elements (<code>img</code>, <code>meta</code>, <code>br</code>) have no closing tag.</li>
+    <li>Choose elements by <em>job</em>, not looks: <code>header · nav · main · footer</code>, then <code>h1–h6 · p · a · img</code>.</li>
+    <li>Exactly one <code>&lt;main&gt;</code> and one <code>&lt;h1&gt;</code> per page.</li>
+    <li>Every <code>&lt;img&gt;</code> gets <code>alt</code> (<a href="https://www.w3.org/WAI/tutorials/images/decision-tree/">how to write it</a>).</li>
+    <li>Always quote attribute values: <code>href="/about"</code>.</li>
+  </ul>
+
+  <h3>Review checklist (for agent PRs)</h3>
+  <ul>
+    <li>Landmarks present: header / nav / main / footer.</li>
+    <li>One h1; headings don't skip levels.</li>
+    <li>Alt text on every image, describing what it shows.</li>
+    <li>Links are <code>&lt;a href&gt;</code>, not clickable <code>&lt;div&gt;</code>s.</li>
+  </ul>
+
+  <p class="note">Sources: <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Basic_HTML_syntax">MDN: Basic HTML syntax</a> · <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Structuring_documents">MDN: Structuring documents</a></p>
+</main>
+</body>
+</html>
