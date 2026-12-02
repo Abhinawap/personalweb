@@ -53,7 +53,7 @@ Next.js (App Router, Turbopack), React, TypeScript (from the Next.js stage onwar
 - Default branch `main`.
 
 ## Contact
-Email (the one on the CV), LinkedIn, GitHub and a CV PDF. **Never publish the phone number.**
+Email (the one on the CV), LinkedIn and GitHub. **No CV PDF on the site, and never publish the phone number.**
 
 ## Open
 - **Typography:** you aren't happy with the fonts. The candidates are the wordmark (currently Roboto Serif, wide, 800) and the bold sans tagline ("See what the scan sees.", Inter 800). Resolve this with side-by-side font specimens in the CSS typography lesson.
