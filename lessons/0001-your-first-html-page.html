@@ -80,7 +80,7 @@
     <li>In the body, add a <code>&lt;header&gt;</code> containing the text <code>PINAKASAKTI</code> and a <code>&lt;nav&gt;</code> with three links: <code>href="/"</code> (Work), <code>href="/experience"</code> (Experience) and <code>href="/about"</code> (About).</li>
     <li>Add <code>&lt;main&gt;</code> with: an <code>&lt;h1&gt;</code> "Hello.", a <code>&lt;p&gt;</code> with two lines of real bio, an <code>&lt;h2&gt;</code> "Contact", links for email (<code>mailto:</code>), LinkedIn and GitHub, and <code>&lt;img src="portrait.jpg" alt="…"&gt;</code> with honest alt text describing the photo you plan to take.</li>
     <li>Add a <code>&lt;footer&gt;</code> <em>after</em> <code>&lt;/main&gt;</code> with <code>© 2026 PINAKASAKTI</code>.</li>
-    <li>Open it in your browser: <code>cd handbuilt &amp;&amp; explorer.exe about.html</code>. Ugly, unstyled and correct is the goal.</li>
+    <li>Open it in your browser: <code>/mnt/c/Windows/explorer.exe "$(wslpath -w handbuilt/about.html)"</code> (WSL can't see Windows programs by name on this machine, so use the full path. <code>wslpath -w</code> converts the Linux path into one Windows understands). Ugly, unstyled and correct is the goal.</li>
     <li>Paste your whole file below and press the button. Fix anything marked ✗.</li>
   </ol>
 
