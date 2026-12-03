@@ -26,12 +26,14 @@ Nav: WORK · EXPERIENCE · ABOUT.
 mulegraph, brain-tumor-detection-ml, financial-ml-regime-analysis and Clairity. **double-take** is written but hidden until the university course allows merging it. Each project's figure appears on the **Sony Cyber-shot DSC-W1's rear LCD**. Metric badges use real numbers only (88.8% Dice, 26 → 4.4 alerts per case, …).
 
 ## Images and 3D
-| Asset | Source | Licence | Use |
-|---|---|---|---|
-| Jaguar XJ220 | Sketchfab, Comrade1280 | CC BY 4.0 | Hero; the only candidate for a live 3D hero later |
-| NISMO GT-R LM | Sketchfab, Ddiaz Design | CC BY-NC-SA 4.0 (derived from a Real Racing 3 model; origin flagged and accepted) | Still image on `/experience` only |
-| Sony DSC-W1 | Sketchfab, ezequielg | CC BY | Project portal (rear LCD) |
-| Portrait | You supply | yours | `/about` |
+Authors, licences and sources for the models live only in [`studio/CREDITS.md`](studio/CREDITS.md).
+
+| Asset | Use |
+|---|---|
+| Jaguar XJ220 | Hero; the only candidate for a live 3D hero later |
+| NISMO GT-R LM | Still image on `/experience` only (its licence limits use, see credits) |
+| Sony DSC-W1 | Project portal (rear LCD) |
+| Portrait (you supply it) | `/about` |
 
 - Stills come from a **three.js "photo studio"** built by an agent from a ticket you write (research: `research/threejs-photo-studio.md`).
   - **Stack:** React Three Fiber 9 + drei 10, rasterised (no path tracer, no model-viewer). It lives in its own **`studio/`** folder (Vite + React + R3F, local only, never deployed), so `site/` stays free for your Next.js setup lesson.
@@ -40,7 +42,7 @@ mulegraph, brain-tumor-detection-ml, financial-ml-regime-analysis and Clairity. 
   - **Lighting:** the picker offers Blue Lagoon, Lakeside and Illovo Beach (sky over water) plus Studio Small 08 and 09. All CC0 from Poly Haven. You choose by eye.
   - **Controls:** a leva panel (plain inputs if leva is unmaintained), with saved shots as JSON in the repo so renders are reproducible.
   - **Ticket:** one ticket. The acceptance criteria are 2560px export, native alpha, horizon match, and a reflection that shows the underside. Failures get reported, not faked.
-  - **Models:** you download them from Sketchfab into `studio/models/` (gitignored). Only compressed versions for the live hero get committed later. Credits go in `CREDITS.md`.
+  - **Models:** you download them from Sketchfab into `studio/models/` (gitignored). Only compressed versions for the live hero get committed later. Credits go in `studio/CREDITS.md`.
 - Phase 1 ships stills. Phase 2 upgrades the hero to a live XJ220 in React Three Fiber, reusing the studio's scene code.
 - Every credit goes in the fine-print strip of the spread where the model appears.
 
