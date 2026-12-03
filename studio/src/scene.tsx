@@ -27,7 +27,7 @@ export type Shot = {
   stage: 'water' | 'alpha'
   crop: keyof typeof CROPS
   hdri: string
-  toneMapping: 'AgX' | 'ACES' | 'Neutral'
+  toneMapping: keyof typeof TONE_MAPPING
   yaw: number
   camPos: [number, number, number]
   target: [number, number, number]
@@ -48,7 +48,7 @@ export type Shot = {
 
 const DEG = Math.PI / 180
 const WATER_LAYER = 1 // hides the water from ContactShadows' depth pass, which would read it as a caster
-const TONE_MAPPING = { AgX: THREE.AgXToneMapping, ACES: THREE.ACESFilmicToneMapping, Neutral: THREE.NeutralToneMapping }
+export const TONE_MAPPING = { AgX: THREE.AgXToneMapping, ACES: THREE.ACESFilmicToneMapping, Neutral: THREE.NeutralToneMapping }
 
 export function Studio({ shot, lcdImage }: { shot: Shot; lcdImage?: string }) {
   const water = shot.stage === 'water'
@@ -214,7 +214,8 @@ function Model({ id, lcdImage }: { id: Shot['model']; lcdImage?: string }) {
 // Buttons and d-pad share the body colour, so they stay silver with the body.
 const DSC_PARTS: Record<string, 'lcd' | 'trim'> = { efefef: 'lcd', '181818': 'trim', '000000': 'trim' }
 const DSC_MATERIALS = {
-  body: new THREE.MeshStandardMaterial({ name: 'brushed-silver', color: '#c9cbce', metalness: 1, roughness: 0.32 }),
+  // anisotropy stretches highlights along the brush lines (the body's tangents): the brushed look
+  body: new THREE.MeshPhysicalMaterial({ name: 'brushed-silver', color: '#c9cbce', metalness: 1, roughness: 0.32, anisotropy: 0.8 }),
   trim: new THREE.MeshStandardMaterial({ name: 'black-trim', color: '#0b0b0c', roughness: 0.2 }),
   lcd: new THREE.MeshStandardMaterial({ name: 'lcd-glass', color: '#020202', roughness: 0.04 }),
 }
@@ -240,6 +241,7 @@ function splitDscW1(scene: THREE.Object3D) {
     part.setAttribute('normal', geometry.getAttribute('normal'))
     part.setIndex(tris)
     if (name === 'lcd') part.setAttribute('uv', lcdUvs(part))
+    if (name === 'body') part.setAttribute('tangent', brushTangents(part))
     const mesh = new THREE.Mesh(part, DSC_MATERIALS[name])
     mesh.name = name
     mesh.applyMatrix4(merged.matrix)
@@ -248,7 +250,7 @@ function splitDscW1(scene: THREE.Object3D) {
   merged.removeFromParent()
 }
 
-/** The LCD lies flat in the file's x/z plane (z up) facing −y. Seen from behind, +x runs right to left. */
+/** The LCD lies flat in the file's x/z plane (z up) facing +y, the camera's back. Seen from behind, +x runs right to left. */
 function lcdUvs(lcd: THREE.BufferGeometry) {
   const pos = lcd.getAttribute('position')
   const ids = Array.from(lcd.index!.array)
@@ -258,4 +260,20 @@ function lcdUvs(lcd: THREE.BufferGeometry) {
   const uv = new Float32Array(pos.count * 2)
   for (const i of ids) uv.set([(x1 - pos.getX(i)) / (x1 - x0), (pos.getZ(i) - z0) / (z1 - z0)], i * 2)
   return new THREE.BufferAttribute(uv, 2)
+}
+
+/** Brush lines run horizontally around the camera (file z is up): along up × normal, or file x on the flat top and bottom. */
+function brushTangents(body: THREE.BufferGeometry) {
+  const normal = body.getAttribute('normal')
+  const up = new THREE.Vector3(0, 0, 1)
+  const n = new THREE.Vector3()
+  const t = new THREE.Vector3()
+  const tangents = new Float32Array(normal.count * 4)
+  for (let i = 0; i < normal.count; i++) {
+    n.fromBufferAttribute(normal, i)
+    if (Math.abs(n.z) > 0.9) t.set(1, 0, 0)
+    else t.crossVectors(up, n).normalize()
+    tangents.set([t.x, t.y, t.z, 1], i * 4)
+  }
+  return new THREE.BufferAttribute(tangents, 4)
 }

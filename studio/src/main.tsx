@@ -4,7 +4,7 @@ import { button, folder, useControls } from 'leva'
 import { StrictMode, Suspense, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import * as THREE from 'three'
-import { CROPS, HDRIS, MODELS, Studio, type Shot } from './scene'
+import { CROPS, HDRIS, MODELS, Studio, TONE_MAPPING, type Shot } from './scene'
 
 const round = (v: THREE.Vector3) => v.toArray().map((n) => +n.toFixed(3)) as Shot['camPos']
 
@@ -18,7 +18,7 @@ function App() {
     stage: { value: 'water', options: ['water', 'alpha'] },
     crop: { value: 'wide', options: Object.keys(CROPS) },
     hdri: { value: 'blue_lagoon_4k', options: HDRIS },
-    toneMapping: { value: 'AgX', options: ['AgX', 'ACES', 'Neutral'] },
+    toneMapping: { value: 'AgX', options: Object.keys(TONE_MAPPING) },
     yaw: { value: 0, min: -180, max: 180, step: 1 },
     Camera: folder({
       camPos: { value: [5, 0.6, 5], step: 0.001 },
