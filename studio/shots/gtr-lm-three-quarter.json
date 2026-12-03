@@ -1,0 +1,31 @@
+{
+  "model": "gtr-lm",
+  "stage": "alpha",
+  "crop": "wide",
+  "hdri": "studio_small_09_2k",
+  "toneMapping": "Neutral",
+  "yaw": 0,
+  "camPos": [
+    4.3,
+    1.25,
+    6
+  ],
+  "target": [
+    0,
+    0.6,
+    0.5
+  ],
+  "fov": 25,
+  "lensShift": 0,
+  "hdriRotation": 90,
+  "exposure": 1,
+  "bgBlur": 0,
+  "waterColor": "#0a3a44",
+  "waterF0": 0.02,
+  "waterLevel": 0.02,
+  "shadowOpacity": 0.75,
+  "shadowBlur": 2.5,
+  "shadowFar": 1.5,
+  "shadowSize": 10,
+  "shadowRes": 1024
+}
