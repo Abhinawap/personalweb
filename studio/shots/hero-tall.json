@@ -1,0 +1,31 @@
+{
+  "model": "xj220",
+  "stage": "water",
+  "crop": "tall",
+  "hdri": "lakeside_4k",
+  "toneMapping": "Neutral",
+  "yaw": 0,
+  "camPos": [
+    5.2,
+    0.35,
+    7.6
+  ],
+  "target": [
+    -0.23,
+    0.35,
+    0.16
+  ],
+  "fov": 51,
+  "lensShift": 0,
+  "hdriRotation": 180,
+  "exposure": 1.25,
+  "bgBlur": 0,
+  "waterColor": "#45b5bf",
+  "waterF0": 0.02,
+  "waterLevel": 0.03,
+  "shadowOpacity": 0.5,
+  "shadowBlur": 2.5,
+  "shadowFar": 1,
+  "shadowSize": 8,
+  "shadowRes": 1024
+}
