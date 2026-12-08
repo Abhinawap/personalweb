@@ -2,7 +2,8 @@
 <!--
   PROTOTYPE v3, throw away. Question: how do the repo label, tagline headline, success badge,
   "breaks on" line and camera screen sit together? Three spread layouts via ?variant=A|B|C,
-  wordmark via ?mark=serif|sans. Bar at the bottom, or ← → keys (M toggles the wordmark).
+  wordmark via ?mark=serif|sans|text, text face via ?font=source|ysabeau|fira|atkinson, tagline emphasis via ?tag=bold.
+  Bar at the bottom, or ← → keys (M cycles the wordmark, F the font, T the tagline emphasis).
   v2 (one spread) kept at v2-single-spread.html.
   Previous note: v2, throw away. Answer to: "v1 looks like Word/PPT figures bunched together, not Frutiger Aero."
   v1 is kept at v1.html (?variant=A|B|C) for comparison.
@@ -17,7 +18,7 @@
 <title>Aero prototype · PINAKASAKTI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600&family=Encode+Sans:wdth,wght@125,600&family=Roboto+Serif:opsz,wdth,wght@8..144,50..150,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600&family=Encode+Sans:wdth,wght@125,600&family=Roboto+Serif:opsz,wdth,wght@8..144,50..150,800&family=Ysabeau+Office:wght@300;400;600&family=Fira+Sans:wght@300;400;600&family=Atkinson+Hyperlegible+Next:wght@300;400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="glass.css">
 <style>
 :root {
@@ -66,18 +67,12 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 50; pointer-event
 .stage { position: relative; }
 .cam { position: relative; aspect-ratio: 1478 / 1117; }
 .cam img { position: absolute; width: 173.2%; max-width: none; left: -35.3%; top: -16.8%; }
-.cam .lcd { position: absolute; left: 21%; top: 36%; width: 42%; height: 40%; display: grid; place-items: center; text-align: center; font: 400 .8rem/1.35 var(--sans); letter-spacing: .04em; color: #B9C6D6; background: #000; }
 
 /* ---------- spread slots (shared) ---------- */
 .spread[data-side="R"] .stage { order: 2; }
 .spread[data-side="R"] { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
-.spread[data-side="R"] .cam img { transform: scaleX(-1); left: -37.9%; } /* stand-in for the mirrored studio shot */
-.spread[data-side="R"] .cam .lcd { left: 37%; }
+.spread[data-side="R"] .cam img { left: -37.2%; top: -18.4%; } /* the mirrored studio shot sits a little further right and lower */
 .lagoon > .spread:first-child { padding-top: 48px; }
-.cam .lcd { overflow: hidden; }
-.lcd .fig { padding: 0 12%; }
-.lcd .osd { position: absolute; top: 7%; right: 6%; font: 600 .78rem/1 var(--sans); letter-spacing: .06em; color: #E8F4F5; font-variant-numeric: tabular-nums; }
-.lcd .file { position: absolute; left: 6%; bottom: 7%; font: 600 .66rem/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: #E8F4F5; display: none; }
 
 .copy h2 { margin: 0; font: 300 clamp(2.1rem, 3.6vw, 3.3rem)/1.05 var(--sans); letter-spacing: -.015em; text-wrap: balance; }
 .copy h2 b { font-weight: 600; }
@@ -115,14 +110,20 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 50; pointer-event
 
 /* C · ad footnote: badge carries an asterisk, the limit is printed as the ad's disclaimer under the camera; repo name is the playback file name on the LCD */
 [data-v="C"] .copy .slug, [data-v="C"] .copy .breaks { display: none; }
-[data-v="C"] .lcd .file { display: block; }
-[data-v="C"] .foot { display: block; margin: 14px auto 0; max-width: 44ch; font: 400 .9rem/1.5 var(--sans); color: var(--ink-2); }
+[data-v="C"] [data-v="C"] .foot { display: block; margin: 14px auto 0; max-width: 44ch; font: 400 .9rem/1.5 var(--sans); color: var(--ink-2); }
 [data-v="C"] .foot b { font-weight: 600; color: var(--navy); }
 [data-v="C"] .copy h2 { margin-bottom: 28px; }
 [data-v="C"] .works { margin-bottom: 32px; }
 [data-v="C"] .glass-badge strong::after { content: "*"; font-weight: 400; margin-left: .1em; }
 
 /* wordmark switch (F12) */
+/* typography session: ?font= swaps the text face, ?tag=bold gives each tagline one 600 phrase, ?mark=text sets the wordmark in the text face */
+[data-font="ysabeau"] { --sans: "Ysabeau Office", "Segoe UI", system-ui, sans-serif; }
+[data-font="fira"] { --sans: "Fira Sans", "Segoe UI", system-ui, sans-serif; }
+[data-font="atkinson"] { --sans: "Atkinson Hyperlegible Next", "Segoe UI", system-ui, sans-serif; }
+.copy h2 b.em { font-weight: inherit; }
+[data-tag="bold"] .copy h2 b.em { font-weight: 600; }
+[data-mark="text"] .wordmark { font: 600 1.05rem/1 var(--sans); letter-spacing: .2em; }
 [data-mark="sans"] .wordmark { font: 600 1.05rem/1 "Encode Sans", var(--sans); font-variation-settings: "wdth" 125; letter-spacing: .14em; }
 
 .proto-bar { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 99; display: flex; align-items: center; gap: 4px; padding: 6px; border-radius: 999px; background: #111; color: #fff; font: 600 13px/1 system-ui, sans-serif; box-shadow: 0 6px 20px rgba(0,0,0,.35); white-space: nowrap; }
@@ -158,7 +159,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 50; pointer-event
   .spread { grid-template-columns: 1fr; padding-top: 48px; }
   /* F3: crop in on the screen so the LCD fills ~70% of the column; the body bleeds off (lagoon clips it) */
   .cam { width: 170%; margin-left: -21.4%; }
-  .spread[data-side="R"] .cam { margin-left: -48.6%; }
+  .spread[data-side="R"] .cam { margin-left: -2%; } /* the mirrored shot's LCD sits further left in its crop */
   .copy { order: -1; }
   .spread[data-side="R"] { grid-template-columns: 1fr; }
   [data-v="B"] .facts { grid-template-columns: 1fr; gap: 16px; }
@@ -184,14 +185,13 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 50; pointer-event
     <section class="spread" data-side="L" aria-labelledby="p1">
       <div class="stage">
         <div class="cam">
-          <img src="dsc-w1-rear.png" alt="" width="2560" height="1440">
-          <div class="lcd" aria-hidden="true"><span class="fig">[median example, 93.1% Dice: MRI crop with the predicted outline]</span><span class="osd">▶ 1/4</span><span class="file">brain-tumor-detection-ml</span></div>
+          <img src="dsc-w1-1-brain.png" alt="" width="2560" height="1440">
         </div>
         <p class="slug caption">brain-tumor-detection-ml</p>
         <p class="foot"><b>* Where it fails:</b> 13 of 352 scans score under 50%; on the worst, it outlines a ventricle and misses a small tumour.</p>
       </div>
       <div class="copy">
-        <h2 id="p1">See what the scan sees.</h2>
+        <h2 id="p1">See what the scan <b class="em">sees</b>.</h2>
         <p class="slug">brain-tumor-detection-ml</p>
         <p class="what">A U-Net that outlines brain tumours on 2D MRI slices.</p>
         <div class="facts">
@@ -207,14 +207,13 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 50; pointer-event
     <section class="spread" data-side="R" aria-labelledby="p2">
       <div class="stage">
         <div class="cam">
-          <img src="dsc-w1-rear.png" alt="" width="2560" height="1440">
-          <div class="lcd" aria-hidden="true"><span class="fig">[the laundering subgraph: one account fanning out to 29]</span><span class="osd">▶ 2/4</span><span class="file">mulegraph</span></div>
+          <img src="dsc-w1-2-mulegraph.png" alt="" width="2560" height="1440">
         </div>
         <p class="slug caption">mulegraph</p>
         <p class="foot"><b>* Where it fails:</b> after a dark-market shutdown, every model stopped finding cases (F1 near zero), and none of the four drift alarms fired.</p>
       </div>
       <div class="copy">
-        <h2 id="p2">Fewer alerts. Real cases.</h2>
+        <h2 id="p2">Fewer alerts. <b class="em">Real cases.</b></h2>
         <p class="slug">mulegraph</p>
         <p class="what">Money-laundering detection trained on past transactions and tested on future ones, the way a bank has to run it.</p>
         <div class="facts">
@@ -230,14 +229,13 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 50; pointer-event
     <section class="spread" data-side="L" aria-labelledby="p3">
       <div class="stage">
         <div class="cam">
-          <img src="dsc-w1-rear.png" alt="" width="2560" height="1440">
-          <div class="lcd" aria-hidden="true"><span class="fig">[the excess-return confidence-interval plot]</span><span class="osd">▶ 3/4</span><span class="file">financial-ml-regime-analysis</span></div>
+          <img src="dsc-w1-3-financial.png" alt="" width="2560" height="1440">
         </div>
         <p class="slug caption">financial-ml-regime-analysis</p>
         <p class="foot"><b>* Where it fails:</b> both models trail their benchmark, and the returns model’s worst drawdown was −50%.</p>
       </div>
       <div class="copy">
-        <h2 id="p3">It didn’t beat holding.</h2>
+        <h2 id="p3">It <b class="em">didn’t</b> beat holding.</h2>
         <p class="slug">financial-ml-regime-analysis</p>
         <p class="what">An XGBoost model that decides each day whether to hold one Indonesian stock or stay in cash.</p>
         <div class="facts">
@@ -253,14 +251,13 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 50; pointer-event
     <section class="spread" data-side="R" aria-labelledby="p4">
       <div class="stage">
         <div class="cam">
-          <img src="dsc-w1-rear.png" alt="" width="2560" height="1440">
-          <div class="lcd" aria-hidden="true"><span class="fig">[norman-warning.png, cropped to the “five” vs “seven” claims]</span><span class="osd">▶ 4/4</span><span class="file">double-take</span></div>
+          <img src="dsc-w1-4-double-take.png" alt="" width="2560" height="1440">
         </div>
         <p class="slug caption">double-take</p>
         <p class="foot"><b>* Where it fails:</b> it missed 3 of 12. Twice, rewriting a “why” question dropped the year; once, both answers were wrong the same way.</p>
       </div>
       <div class="copy">
-        <h2 id="p4">Catch the false premise.</h2>
+        <h2 id="p4">Catch the <b class="em">false premise</b>.</h2>
         <p class="slug">double-take</p>
         <p class="what">A study assistant that re-asks leading questions neutrally and warns students when the AI’s answers disagree.</p>
         <div class="facts">
@@ -293,20 +290,31 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 50; pointer-event
   <output id="proto-label"></output>
   <button type="button" data-step="1" aria-label="Next layout">→</button>
   <button type="button" id="proto-mark" aria-label="Toggle wordmark font"></button>
+  <button type="button" id="proto-font" aria-label="Next text font"></button>
+  <button type="button" id="proto-tag" aria-label="Toggle bold tagline word"></button>
 </div>
 <script>
 const V = { A: 'A · model label', B: 'B · works / breaks pair', C: 'C · ad footnote' }, keys = Object.keys(V);
 const url = () => new URL(location), save = u => history.replaceState(null, '', u);
 const set = v => { if (!V[v]) v = 'A'; document.body.dataset.v = v; document.getElementById('proto-label').value = V[v];
   const u = url(); u.searchParams.set('variant', v); save(u); };
-const mark = m => { m = m === 'serif' ? 'serif' : 'sans'; document.body.dataset.mark = m;
+const MARKS = ['sans', 'serif', 'text'], FONTS = ['source', 'ysabeau', 'fira', 'atkinson'];
+const next = (list, cur) => list[(list.indexOf(cur) + 1) % list.length];
+const mark = m => { if (!MARKS.includes(m)) m = 'sans'; document.body.dataset.mark = m;
   document.getElementById('proto-mark').textContent = 'mark: ' + m; const u = url(); u.searchParams.set('mark', m); save(u); };
 const step = d => set(keys[(keys.indexOf(document.body.dataset.v) + d + keys.length) % keys.length]);
 document.querySelectorAll('[data-step]').forEach(b => b.onclick = () => step(+b.dataset.step));
-document.getElementById('proto-mark').onclick = () => mark(document.body.dataset.mark === 'sans' ? 'serif' : 'sans');
+const font = f => { if (!FONTS.includes(f)) f = 'source'; document.body.dataset.font = f;
+  document.getElementById('proto-font').textContent = 'font: ' + f; const u = url(); u.searchParams.set('font', f); save(u); };
+const tag = t => { t = t === 'bold' ? 'bold' : 'light'; document.body.dataset.tag = t;
+  document.getElementById('proto-tag').textContent = 'tagline: ' + t; const u = url(); u.searchParams.set('tag', t); save(u); };
+document.getElementById('proto-mark').onclick = () => mark(next(MARKS, document.body.dataset.mark));
+document.getElementById('proto-font').onclick = () => font(next(FONTS, document.body.dataset.font));
+document.getElementById('proto-tag').onclick = () => tag(document.body.dataset.tag === 'bold' ? 'light' : 'bold');
 addEventListener('keydown', e => { if (e.target.closest('input,textarea,[contenteditable]')) return;
-  if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); if (e.key === 'm') mark(document.body.dataset.mark === 'sans' ? 'serif' : 'sans'); });
-const q = new URLSearchParams(location.search); set(q.get('variant')); mark(q.get('mark'));
+  if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); if (e.key === 'm') mark(next(MARKS, document.body.dataset.mark));
+  if (e.key === 'f') font(next(FONTS, document.body.dataset.font)); if (e.key === 't') tag(document.body.dataset.tag === 'bold' ? 'light' : 'bold'); });
+const q = new URLSearchParams(location.search); set(q.get('variant')); mark(q.get('mark')); font(q.get('font')); tag(q.get('tag'));
 </script>
 </body>
 </html>
