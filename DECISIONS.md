@@ -34,10 +34,11 @@ The project list and the real-numbers rule are in `PRODUCT.md`. Each project's f
 | # | Project | Badge (success) | "Where it fails" line (limit) | LCD figure |
 |---|---|---|---|---|
 | 1 | brain-tumor-detection-ml | **88.8% Dice**, labelled "tumour-outline overlap" | 13 of 352 scans score under 50%; on the worst, it outlines a ventricle and misses a small tumour. | Median example (93.1% Dice), cropped to the MRI with the predicted outline |
-| 2 | mulegraph | **26 → 4.4** analyst alerts per real case | After a dark-market shutdown, every model stopped finding cases (F1 near zero), and none of the four drift alarms fired. | The laundering subgraph (one account fanning out to 29) |
+| 2 | mulegraph | **26 → 4.4 alerts**, labelled "per real case, with half of cases caught" | After a dark-market shutdown, every model stopped finding cases (F1 near zero), and none of the four drift alarms fired. | The laundering subgraph (one account fanning out to 29) |
 | 3 | financial-ml-regime-analysis | **−5 bps/day**, labelled "about −0.05% a day vs holding, after costs" | Both models trail their benchmark, and the returns model's worst drawdown was −50%. | The excess-return confidence-interval plot |
 | 4 | double-take | **9 of 12**, labelled "false premises caught" | It missed 3 of 12. Twice, rewriting a "why" question dropped the year; once, both answers were wrong the same way. | `norman-warning.png`, cropped to the "five" vs "seven" claims |
 
+- **Badge rule:** the number plus a short unit inside the capsule (DICE, ALERTS, BPS/DAY; a count like "9 of 12" needs none), and its meaning in the label beside it.
 - **Order** puts the instantly readable MRI first and ends on the one project a visitor can try.
 - **financial:** the honest negative result is the headline. Never show "Sharpe 9.59 → 0.08": the 9.59 was a count of correct predictions, not a Sharpe ratio.
 - **double-take** gets a second button, "Try the saved runs" → `https://double-take-tawny.vercel.app/check?run=1`, next to "Read the case study".
