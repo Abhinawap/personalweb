@@ -13,7 +13,16 @@ Product facts (who the site is for, positioning, projects, contact and licence r
 - **Motion:** normal scrolling with no scroll-jacking. Spreads fade and rise into view. `prefers-reduced-motion` turns all of it off.
 - **Phones:** spreads stack, the hero crops in on the car, badges move above text, and the vertical wordmark turns horizontal.
 - **One lit scene, not objects on a page (2026-12-08):** the page continues the hero's sky and water downward (sky edge, then Aqua Splash, then white light), and products stand in that light on their own baked shadows. Rejected as clip-art in the v1 prototype: separate pills on a flat haze page, brushed-metal bars, thick silver rings, CSS reflections under products, light-ray stripes and glass shelves.
-- **Type direction:** light humanist type in the Frutiger/Myriad family, with weight (not size alone) for emphasis. Prototype v2 uses Source Sans 3 as a stand-in. The typography lesson still makes the final pick (see Open).
+- **Type (settled 2026-12-08, from side-by-side specimens on the prototype):** weight, not size alone, carries emphasis.
+  - **Headlines:** **Anybody** at 120% width, weight 300, with 600 for an emphasised phrase (the hero's "test where they fail.").
+  - **Everything else** (body, repo labels, badges, buttons, fine print): **Sinkin Sans** 300/400/600. Its large x-height reads a size bigger than other faces at the same rem, so its `@font-face` rules use `size-adjust: 85%`.
+  - **Wordmark:** Anybody at 150% width, weight 600, tracking .08em.
+  - **Taglines** stay all 300, with no bold word (critique F17).
+  - Anybody is a display face: never use it for body text, labels or fine print, where its quirky letters turn bumpy.
+  - Both faces are self-hosted. Anybody: SIL OFL, from github.com/etcetera-type-co/anybody, variable (`wdth` 50–150, `wght` 100–900). Sinkin Sans: K-Type, Apache 2.0, from Font Squirrel.
+  - Sinkin Sans has no tabular figures. That's fine for standalone badge numbers; numbers in columns or numbers that change need a face with tabular figures.
+  - Neither face has the → arrow (as in "26 → 4.4"), so draw it as an inline SVG.
+  - This moves the type from the earlier Frutiger/Myriad humanist brief toward the Y2K Sony half of the style. Rejected after specimens: Source Sans 3 (the stand-in), Ysabeau Office, Fira Sans, Atkinson Hyperlegible Next, Anybody as the text face, Encode Sans and Roboto Serif for the wordmark.
 - **Mockup reference:** prototype v3 in `drafts/prototype-silver/index.html`, committed on branch `prototype/aero-home` (v2 kept as `v2-single-spread.html`, v1 as `v1.html`). It shows direction only and isn't code to build on.
 
 ## Pages
@@ -90,6 +99,5 @@ Settled 2026-12-08 in a grilling session.
 - **Committed:** `PRODUCT.md`, `.impeccable/config.json`, later `DESIGN.md`. `.impeccable/config.local.json` stays on your machine.
 
 ## Open
-- **Typography:** you aren't happy with the fonts. The candidates are the wordmark (prototype v3 prefers a wide humanist sans, Encode Sans at 125% width, over Roboto Serif 800 wide; still a stand-in) and the bold sans tagline ("See what the scan sees.", Inter 800). Resolve this with side-by-side font specimens in the CSS typography lesson.
 - **Hero water colour:** the studio already has a `waterColor` control (hero shots are at `#45b5bf`). Set it toward Aqua Splash `#86CED1` in the leva panel and judge the render by eye against the swatch, because the Fresnel reflection of the sky shifts the colour. No new ticket needed.
 - **Hero realism:** the cut-out XJ220 photo looked pasted in (see the handoff for why). It gets resolved by rendering the model in the photo studio with the scene's own sky lighting.
