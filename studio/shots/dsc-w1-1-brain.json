@@ -1,0 +1,32 @@
+{
+  "model": "dsc-w1",
+  "stage": "alpha",
+  "crop": "wide",
+  "hdri": "studio_small_08_2k",
+  "toneMapping": "Neutral",
+  "yaw": 0,
+  "camPos": [
+    0.085,
+    0.09,
+    -0.26
+  ],
+  "target": [
+    0,
+    0.03,
+    0
+  ],
+  "fov": 20,
+  "lensShift": 0,
+  "hdriRotation": 55,
+  "exposure": 1.15,
+  "bgBlur": 0,
+  "waterColor": "#0a3a44",
+  "waterF0": 0.02,
+  "waterLevel": 0.02,
+  "shadowOpacity": 0.7,
+  "shadowBlur": 3.5,
+  "shadowFar": 0.03,
+  "shadowSize": 0.25,
+  "shadowRes": 1024,
+  "lcd": "/lcd/brain-tumor-detection-ml.png"
+}

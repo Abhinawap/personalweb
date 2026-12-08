@@ -6,7 +6,7 @@
   "toneMapping": "Neutral",
   "yaw": 0,
   "camPos": [
-    0.085,
+    -0.085,
     0.09,
     -0.26
   ],
@@ -17,8 +17,8 @@
   ],
   "fov": 20,
   "lensShift": 0,
-  "hdriRotation": 150,
-  "exposure": 1.4,
+  "hdriRotation": -115,
+  "exposure": 1.3,
   "bgBlur": 0,
   "waterColor": "#0a3a44",
   "waterF0": 0.02,
@@ -27,5 +27,6 @@
   "shadowBlur": 3.5,
   "shadowFar": 0.03,
   "shadowSize": 0.25,
-  "shadowRes": 1024
+  "shadowRes": 1024,
+  "lcd": "/lcd/double-take.png"
 }

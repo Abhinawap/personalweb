@@ -32,4 +32,5 @@ export const shotControls = {
     shadowSize: { value: 8, min: 0.05, max: 20, step: 0.01 },
     shadowRes: { value: 1024, options: [512, 1024, 2048] },
   }),
+  lcd: { value: '' }, // DSC-W1 screen image path, e.g. /lcd/mulegraph.png
 }
