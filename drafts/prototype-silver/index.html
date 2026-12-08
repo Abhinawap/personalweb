@@ -2,8 +2,8 @@
 <!--
   PROTOTYPE v3, throw away. Question: how do the repo label, tagline headline, success badge,
   "breaks on" line and camera screen sit together? Three spread layouts via ?variant=A|B|C,
-  wordmark via ?mark=serif|sans|text, text face via ?font=source|ysabeau|fira|atkinson, tagline emphasis via ?tag=bold.
-  Bar at the bottom, or ← → keys (M cycles the wordmark, F the font, T the tagline emphasis).
+  Bar at the bottom, or ← → keys. Type is settled (DECISIONS › Look › Type: Anybody headlines and wordmark,
+  Sinkin Sans text); the ?font=/?mark=/?tag= specimen switches that chose it were removed after the decision.
   v2 (one spread) kept at v2-single-spread.html.
   Previous note: v2, throw away. Answer to: "v1 looks like Word/PPT figures bunched together, not Frutiger Aero."
   v1 is kept at v1.html (?variant=A|B|C) for comparison.
@@ -16,18 +16,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aero prototype · PINAKASAKTI</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600&family=Encode+Sans:wdth,wght@125,600&family=Roboto+Serif:opsz,wdth,wght@8..144,50..150,800&family=Ysabeau+Office:wght@300;400;600&family=Fira+Sans:wght@300;400;600&family=Atkinson+Hyperlegible+Next:wght@300;400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="glass.css">
 <style>
 :root {
   --navy: #0B1F44; --ink-2: #24406A;
   --aqua: #86CED1; --tint: #BFE6E7; --turq: #00799B;
   --sky-edge: #8FCFF6;           /* sampled from the bottom edge of the hero render */
-  --sans: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
-  --serif: "Roboto Serif", Georgia, serif;
+  --sans: "Sinkin Sans", "Segoe UI", system-ui, sans-serif;
+  --display: "Anybody", var(--sans);
 }
+/* type (DECISIONS › Look › Type): self-hosted, licences in fonts/. Sinkin's big x-height reads a size large, hence size-adjust */
+@font-face { font-family: "Sinkin Sans"; src: url(fonts/SinkinSans-300.woff2) format("woff2"); font-weight: 300; size-adjust: 85%; font-display: swap; }
+@font-face { font-family: "Sinkin Sans"; src: url(fonts/SinkinSans-400.woff2) format("woff2"); font-weight: 400; size-adjust: 85%; font-display: swap; }
+@font-face { font-family: "Sinkin Sans"; src: url(fonts/SinkinSans-600.woff2) format("woff2"); font-weight: 600; size-adjust: 85%; font-display: swap; }
+@font-face { font-family: "Anybody"; src: url(fonts/Anybody-var.woff2) format("woff2"); font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; }
 * { box-sizing: border-box; }
 html { background: #EEF8F9; color: var(--navy); }
 body { margin: 0; font: 400 1.0625rem/1.6 var(--sans); }
@@ -41,7 +43,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 50; pointer-event
 
 /* ---------- header: wordmark + one glass bar floating over the sky ---------- */
 .site-head { position: fixed; inset: 0 0 auto; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px clamp(16px, 4vw, 48px); }
-.wordmark { font: 800 1.1rem/1 var(--serif); font-variation-settings: "wdth" 150; letter-spacing: .05em; color: var(--navy); text-decoration: none; text-shadow: 0 1px 0 rgba(255,255,255,.6); }
+.wordmark { font: 600 1.05rem/1 var(--display); font-stretch: 150%; letter-spacing: .08em; color: var(--navy); text-decoration: none; text-shadow: 0 1px 0 rgba(255,255,255,.6); }
 .site-head nav { display: flex; gap: 4px; padding: 4px; }
 
 /* ---------- hero: the render is the page's sky and water ---------- */
@@ -117,14 +119,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 50; pointer-event
 [data-v="C"] .glass-badge strong::after { content: "*"; font-weight: 400; margin-left: .1em; }
 
 /* wordmark switch (F12) */
-/* typography session: ?font= swaps the text face, ?tag=bold gives each tagline one 600 phrase, ?mark=text sets the wordmark in the text face */
-[data-font="ysabeau"] { --sans: "Ysabeau Office", "Segoe UI", system-ui, sans-serif; }
-[data-font="fira"] { --sans: "Fira Sans", "Segoe UI", system-ui, sans-serif; }
-[data-font="atkinson"] { --sans: "Atkinson Hyperlegible Next", "Segoe UI", system-ui, sans-serif; }
-.copy h2 b.em { font-weight: inherit; }
-[data-tag="bold"] .copy h2 b.em { font-weight: 600; }
-[data-mark="text"] .wordmark { font: 600 1.05rem/1 var(--sans); letter-spacing: .2em; }
-[data-mark="sans"] .wordmark { font: 600 1.05rem/1 "Encode Sans", var(--sans); font-variation-settings: "wdth" 125; letter-spacing: .14em; }
+.hero-copy h1, .copy h2, .contact h2 { font-family: var(--display); font-stretch: 120%; }
 
 .proto-bar { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 99; display: flex; align-items: center; gap: 4px; padding: 6px; border-radius: 999px; background: #111; color: #fff; font: 600 13px/1 system-ui, sans-serif; box-shadow: 0 6px 20px rgba(0,0,0,.35); white-space: nowrap; }
 .proto-bar button { all: unset; cursor: pointer; padding: 8px 12px; border-radius: 999px; }
@@ -145,17 +140,11 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 50; pointer-event
   .site-head { position: absolute; padding: 12px 16px; gap: 8px; }  /* F9: one row, scrolls away */
   .wordmark { font-size: .9rem; }
 }
-@media (max-width: 400px) {  /* F5: header row fits 360–390 with a classic scrollbar */
-  .site-head { padding-inline: 12px; }
-  [data-mark="sans"] .wordmark { letter-spacing: .06em; font-size: .85rem; }
-  .site-head nav { padding: 2px; gap: 0; }
-  .site-head nav a { padding-inline: .55em; }
-}
 @media (max-width: 760px) {
   .site-head nav a { padding-inline: .75em; font-size: .82rem; }  /* height comes from .glass min-height: 44px */
   .hero img { height: 66svh; min-height: 440px; object-position: 14% 50%; }  /* F2: nose-to-cabin crop */
   .hero-copy { top: 76px; left: 16px; right: 16px; }
-  .hero-copy h1 { font-size: 1.75rem; max-width: 15ch; }
+  .hero-copy h1 { font-size: 1.5rem; max-width: 18ch; }  /* Anybody 120% runs wide; 4 lines keep it off the car */
   .spread { grid-template-columns: 1fr; padding-top: 48px; }
   /* F3: crop in on the screen so the LCD fills ~70% of the column; the body bleeds off (lagoon clips it) */
   .cam { width: 170%; margin-left: -21.4%; }
@@ -164,6 +153,12 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 50; pointer-event
   .spread[data-side="R"] { grid-template-columns: 1fr; }
   [data-v="B"] .facts { grid-template-columns: 1fr; gap: 16px; }
   [data-v="B"] .breaks { padding: 14px 0 0; border-left: 0; border-top: 1px solid #A3AAB2; }
+}
+@media (max-width: 400px) {  /* F5: header row fits 360–390 with a classic scrollbar; after the 760 block so it wins */
+  .site-head { padding-inline: 12px; }
+  .wordmark { font-stretch: 125%; font-size: .8rem; letter-spacing: .04em; }
+  .site-head nav { padding: 2px; gap: 0; }
+  .site-head nav a { padding-inline: .5em; font-size: .78rem; }
 }
 </style>
 </head>
@@ -191,7 +186,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 50; pointer-event
         <p class="foot"><b>* Where it fails:</b> 13 of 352 scans score under 50%; on the worst, it outlines a ventricle and misses a small tumour.</p>
       </div>
       <div class="copy">
-        <h2 id="p1">See what the scan <b class="em">sees</b>.</h2>
+        <h2 id="p1">See what the scan sees.</h2>
         <p class="slug">brain-tumor-detection-ml</p>
         <p class="what">A U-Net that outlines brain tumours on 2D MRI slices.</p>
         <div class="facts">
@@ -213,7 +208,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 50; pointer-event
         <p class="foot"><b>* Where it fails:</b> after a dark-market shutdown, every model stopped finding cases (F1 near zero), and none of the four drift alarms fired.</p>
       </div>
       <div class="copy">
-        <h2 id="p2">Fewer alerts. <b class="em">Real cases.</b></h2>
+        <h2 id="p2">Fewer alerts. Real cases.</h2>
         <p class="slug">mulegraph</p>
         <p class="what">Money-laundering detection trained on past transactions and tested on future ones, the way a bank has to run it.</p>
         <div class="facts">
@@ -235,7 +230,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 50; pointer-event
         <p class="foot"><b>* Where it fails:</b> both models trail their benchmark, and the returns model’s worst drawdown was −50%.</p>
       </div>
       <div class="copy">
-        <h2 id="p3">It <b class="em">didn’t</b> beat holding.</h2>
+        <h2 id="p3">It didn’t beat holding.</h2>
         <p class="slug">financial-ml-regime-analysis</p>
         <p class="what">An XGBoost model that decides each day whether to hold one Indonesian stock or stay in cash.</p>
         <div class="facts">
@@ -257,7 +252,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 50; pointer-event
         <p class="foot"><b>* Where it fails:</b> it missed 3 of 12. Twice, rewriting a “why” question dropped the year; once, both answers were wrong the same way.</p>
       </div>
       <div class="copy">
-        <h2 id="p4">Catch the <b class="em">false premise</b>.</h2>
+        <h2 id="p4">Catch the false premise.</h2>
         <p class="slug">double-take</p>
         <p class="what">A study assistant that re-asks leading questions neutrally and warns students when the AI’s answers disagree.</p>
         <div class="facts">
@@ -289,32 +284,17 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 50; pointer-event
   <button type="button" data-step="-1" aria-label="Previous layout">←</button>
   <output id="proto-label"></output>
   <button type="button" data-step="1" aria-label="Next layout">→</button>
-  <button type="button" id="proto-mark" aria-label="Toggle wordmark font"></button>
-  <button type="button" id="proto-font" aria-label="Next text font"></button>
-  <button type="button" id="proto-tag" aria-label="Toggle bold tagline word"></button>
 </div>
 <script>
 const V = { A: 'A · model label', B: 'B · works / breaks pair', C: 'C · ad footnote' }, keys = Object.keys(V);
 const url = () => new URL(location), save = u => history.replaceState(null, '', u);
 const set = v => { if (!V[v]) v = 'A'; document.body.dataset.v = v; document.getElementById('proto-label').value = V[v];
   const u = url(); u.searchParams.set('variant', v); save(u); };
-const MARKS = ['sans', 'serif', 'text'], FONTS = ['source', 'ysabeau', 'fira', 'atkinson'];
-const next = (list, cur) => list[(list.indexOf(cur) + 1) % list.length];
-const mark = m => { if (!MARKS.includes(m)) m = 'sans'; document.body.dataset.mark = m;
-  document.getElementById('proto-mark').textContent = 'mark: ' + m; const u = url(); u.searchParams.set('mark', m); save(u); };
 const step = d => set(keys[(keys.indexOf(document.body.dataset.v) + d + keys.length) % keys.length]);
 document.querySelectorAll('[data-step]').forEach(b => b.onclick = () => step(+b.dataset.step));
-const font = f => { if (!FONTS.includes(f)) f = 'source'; document.body.dataset.font = f;
-  document.getElementById('proto-font').textContent = 'font: ' + f; const u = url(); u.searchParams.set('font', f); save(u); };
-const tag = t => { t = t === 'bold' ? 'bold' : 'light'; document.body.dataset.tag = t;
-  document.getElementById('proto-tag').textContent = 'tagline: ' + t; const u = url(); u.searchParams.set('tag', t); save(u); };
-document.getElementById('proto-mark').onclick = () => mark(next(MARKS, document.body.dataset.mark));
-document.getElementById('proto-font').onclick = () => font(next(FONTS, document.body.dataset.font));
-document.getElementById('proto-tag').onclick = () => tag(document.body.dataset.tag === 'bold' ? 'light' : 'bold');
 addEventListener('keydown', e => { if (e.target.closest('input,textarea,[contenteditable]')) return;
-  if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); if (e.key === 'm') mark(next(MARKS, document.body.dataset.mark));
-  if (e.key === 'f') font(next(FONTS, document.body.dataset.font)); if (e.key === 't') tag(document.body.dataset.tag === 'bold' ? 'light' : 'bold'); });
-const q = new URLSearchParams(location.search); set(q.get('variant')); mark(q.get('mark')); font(q.get('font')); tag(q.get('tag'));
+  if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
+const q = new URLSearchParams(location.search); set(q.get('variant'));
 </script>
 </body>
 </html>
