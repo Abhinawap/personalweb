@@ -44,13 +44,14 @@ export type Shot = {
   shadowFar: number
   shadowSize: number
   shadowRes: number
+  lcd: string // DSC-W1 screen image (lcd/*.png from scripts/lcd.mjs), '' for a blank screen
 }
 
 const DEG = Math.PI / 180
 const WATER_LAYER = 1 // hides the water from ContactShadows' depth pass, which would read it as a caster
 export const TONE_MAPPING = { AgX: THREE.AgXToneMapping, ACES: THREE.ACESFilmicToneMapping, Neutral: THREE.NeutralToneMapping }
 
-export function Studio({ shot, lcdImage }: { shot: Shot; lcdImage?: string }) {
+export function Studio({ shot }: { shot: Shot }) {
   const water = shot.stage === 'water'
   const rotation = new THREE.Euler(0, shot.hdriRotation * DEG, 0)
   return (
@@ -64,7 +65,7 @@ export function Studio({ shot, lcdImage }: { shot: Shot; lcdImage?: string }) {
         environmentRotation={rotation}
       />
       <group rotation-y={shot.yaw * DEG} position-y={water ? -shot.waterLevel : 0}>
-        <Model id={shot.model} lcdImage={lcdImage} />
+        <Model id={shot.model} lcdImage={shot.lcd} />
       </group>
       {water && <Water crop={shot.crop} color={shot.waterColor} f0={shot.waterF0} />}
       {/* Must stay at y=0: drei blurs with an unparented plane at the origin, behind the shadow camera if lifted. */}
@@ -215,7 +216,7 @@ function Model({ id, lcdImage }: { id: Shot['model']; lcdImage?: string }) {
 const DSC_PARTS: Record<string, 'lcd' | 'trim'> = { efefef: 'lcd', '181818': 'trim', '000000': 'trim' }
 const DSC_MATERIALS = {
   // anisotropy stretches highlights along the brush lines (the body's tangents): the brushed look
-  body: new THREE.MeshPhysicalMaterial({ name: 'brushed-silver', color: '#c9cbce', metalness: 1, roughness: 0.32, anisotropy: 0.8 }),
+  body: new THREE.MeshPhysicalMaterial({ name: 'brushed-silver', color: '#d0cfcd', metalness: 1, roughness: 0.22, anisotropy: 0.8 }),
   trim: new THREE.MeshStandardMaterial({ name: 'black-trim', color: '#0b0b0c', roughness: 0.2 }),
   lcd: new THREE.MeshStandardMaterial({ name: 'lcd-glass', color: '#020202', roughness: 0.04 }),
 }

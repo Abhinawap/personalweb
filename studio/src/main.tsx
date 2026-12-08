@@ -17,7 +17,6 @@ function App() {
   const shot = values as unknown as Shot
 
   const [{ name }, setName] = useControls('Shots', () => ({ name: 'hero-wide' }))
-  const { lcdImage } = useControls('DSC-W1 LCD test (not saved)', { lcdImage: { image: undefined } })
 
   const latest = useRef({ shot, name })
   latest.current = { shot, name }
@@ -59,7 +58,7 @@ function App() {
     >
       <Canvas frameloop="demand" onCreated={(s) => ((r3f.current = s), stableDrawOrder(s.gl))}>
         <Suspense fallback={null}>
-          <Studio shot={shot} lcdImage={lcdImage} />
+          <Studio shot={shot} />
         </Suspense>
         <OrbitControls
           makeDefault

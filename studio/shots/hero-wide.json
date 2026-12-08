@@ -27,5 +27,6 @@
   "shadowBlur": 2.5,
   "shadowFar": 1,
   "shadowSize": 8,
-  "shadowRes": 1024
+  "shadowRes": 1024,
+  "lcd": ""
 }
