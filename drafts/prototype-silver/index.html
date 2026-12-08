@@ -46,8 +46,8 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 50; pointer-event
 /* ---------- hero: the render is the page's sky and water ---------- */
 .hero { position: relative; }
 .hero::after { content: ""; position: absolute; inset: auto 0 0; height: 14%; pointer-events: none; background: linear-gradient(180deg, rgba(143,207,246,0), var(--sky-edge)); }
-.hero img { width: 100%; height: min(84vh, 860px); min-height: 480px; object-fit: cover; object-position: 50% 32%; }
-.hero-copy { position: absolute; left: clamp(16px, 6vw, 96px); top: clamp(88px, 12vh, 120px); }
+.hero img { width: 100%; height: min(84vh, 860px); min-height: 480px; object-fit: cover; object-position: 50% 22%; }
+.hero-copy { position: absolute; left: clamp(16px, 6vw, 96px); top: clamp(84px, 10vh, 108px); }
 .hero-copy h1 { margin: 0; max-width: 23ch; font: 300 clamp(1.8rem, 3.1vw, 2.9rem)/1.1 var(--sans); letter-spacing: -.01em; text-wrap: balance; }
 .hero-copy h1 b { font-weight: 600; }
 
@@ -218,7 +218,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 50; pointer-event
         <p class="slug">mulegraph</p>
         <p class="what">Money-laundering detection trained on past transactions and tested on future ones, the way a bank has to run it.</p>
         <div class="facts">
-          <div class="works"><div class="glass-badge"><strong>26 → 4.4</strong></div><span class="gloss">analyst alerts per real case</span></div>
+          <div class="works"><div class="glass-badge"><strong>26 → 4.4</strong><span>alerts</span></div><span class="gloss">per real case, with half of cases caught</span></div>
           <p class="breaks"><b>Where it fails:</b> after a dark-market shutdown, every model stopped finding cases (F1 near zero), and none of the four drift alarms fired.</p>
         </div>
         <div class="actions">
@@ -269,7 +269,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 50; pointer-event
         </div>
         <div class="actions">
           <a class="glass glass-primary" href="#">Read the case study<span class="vh">: double-take</span> <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          <a class="glass" href="https://double-take-tawny.vercel.app/check?run=1">Try the saved runs <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="glass" href="https://double-take-tawny.vercel.app/check?run=1">Try the saved runs<span class="vh"> (live demo on another site)</span> <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </div>
     </section>
