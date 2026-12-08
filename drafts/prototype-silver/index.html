@@ -93,6 +93,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 50; pointer-event
 .breaks b { font-weight: 600; color: var(--navy); }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .glass svg { width: 1em; height: 1em; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .foot, .caption { display: none; }
 [data-v="B"] .what, [data-v="C"] .what { display: none; }
 
@@ -135,6 +136,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 50; pointer-event
 .spread + .legal.spot::before { display: none; }
 .contact { max-width: 1440px; margin: 0 auto; padding: clamp(48px, 7vw, 96px) clamp(16px, 6vw, 96px) clamp(48px, 6vw, 80px); text-align: center; }
 .contact h2 { margin: 0 0 24px; font: 300 clamp(2.1rem, 3.6vw, 3.3rem)/1.05 var(--sans); letter-spacing: -.015em; }
+.contact .avail { margin: -8px auto 28px; max-width: 52ch; font: 400 1.05rem/1.5 var(--sans); color: var(--ink-2); text-wrap: balance; }
 .contact .actions { justify-content: center; }
 .legal:not(.spot)::before { content: ""; position: absolute; top: 0; left: clamp(16px, 6vw, 96px); right: clamp(16px, 6vw, 96px); height: 1px; background: linear-gradient(90deg, rgba(149,155,163,0), #A3AAB2 20%, #A3AAB2 80%, rgba(149,155,163,0)); }
 
@@ -186,7 +188,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 50; pointer-event
           <div class="lcd" aria-hidden="true"><span class="fig">[median example, 93.1% Dice: MRI crop with the predicted outline]</span><span class="osd">▶ 1/4</span><span class="file">brain-tumor-detection-ml</span></div>
         </div>
         <p class="slug caption">brain-tumor-detection-ml</p>
-        <p class="foot"><b>* Breaks on:</b> 13 of 352 scans score under 50%; on the worst, it outlines a ventricle and misses a small tumour.</p>
+        <p class="foot"><b>* Where it fails:</b> 13 of 352 scans score under 50%; on the worst, it outlines a ventricle and misses a small tumour.</p>
       </div>
       <div class="copy">
         <h2 id="p1">See what the scan sees.</h2>
@@ -194,14 +196,14 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 50; pointer-event
         <p class="what">A U-Net that outlines brain tumours on 2D MRI slices.</p>
         <div class="facts">
           <div class="works"><div class="glass-badge"><strong>88.8%</strong><span>Dice</span></div><span class="gloss">tumour-outline overlap</span></div>
-          <p class="breaks"><b>Breaks on:</b> 13 of 352 scans score under 50%; on the worst, it outlines a ventricle and misses a small tumour.</p>
+          <p class="breaks"><b>Where it fails:</b> 13 of 352 scans score under 50%; on the worst, it outlines a ventricle and misses a small tumour.</p>
         </div>
         <div class="actions">
-          <a class="glass glass-primary" href="#">Read the case study <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="glass glass-primary" href="#">Read the case study<span class="vh">: brain tumour detection</span> <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </div>
     </section>
-    <p class="legal spot">Sony Cyber-shot DSC-W1 render from “Camara Sony (Sony DSC-W1)” by ezequielg, <a href="https://sketchfab.com/3d-models/none-df5ecc1ede2f464687b39d2ca5844292">CC BY, via Sketchfab</a>.</p>
+    <p class="legal spot">Method: 2,349 MRI slices with tumour masks (glioma, meningioma, pituitary) · 70/15/15 split, 352 test scans · U-Net trained from scratch at 128×128 · checkpoint picked on validation Dice; median test Dice 93.1%.</p>
     <section class="spread" data-side="R" aria-labelledby="p2">
       <div class="stage">
         <div class="cam">
@@ -209,7 +211,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 50; pointer-event
           <div class="lcd" aria-hidden="true"><span class="fig">[the laundering subgraph: one account fanning out to 29]</span><span class="osd">▶ 2/4</span><span class="file">mulegraph</span></div>
         </div>
         <p class="slug caption">mulegraph</p>
-        <p class="foot"><b>* Breaks on:</b> after a dark-market shutdown, every model’s F1 fell to near zero, and none of the four drift detectors warned.</p>
+        <p class="foot"><b>* Where it fails:</b> after a dark-market shutdown, every model stopped finding cases (F1 near zero), and none of the four drift alarms fired.</p>
       </div>
       <div class="copy">
         <h2 id="p2">Fewer alerts. Real cases.</h2>
@@ -217,14 +219,14 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 50; pointer-event
         <p class="what">Money-laundering detection trained on past transactions and tested on future ones, the way a bank has to run it.</p>
         <div class="facts">
           <div class="works"><div class="glass-badge"><strong>26 → 4.4</strong></div><span class="gloss">analyst alerts per real case</span></div>
-          <p class="breaks"><b>Breaks on:</b> after a dark-market shutdown, every model’s F1 fell to near zero, and none of the four drift detectors warned.</p>
+          <p class="breaks"><b>Where it fails:</b> after a dark-market shutdown, every model stopped finding cases (F1 near zero), and none of the four drift alarms fired.</p>
         </div>
         <div class="actions">
-          <a class="glass glass-primary" href="#">Read the case study <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="glass glass-primary" href="#">Read the case study<span class="vh">: mulegraph</span> <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </div>
     </section>
-    <p class="legal spot">Sony Cyber-shot DSC-W1 render from “Camara Sony (Sony DSC-W1)” by ezequielg, <a href="https://sketchfab.com/3d-models/none-df5ecc1ede2f464687b39d2ca5844292">CC BY, via Sketchfab</a>.</p>
+    <p class="legal spot">Method: AMLworld HI-Small, a simulated bank · test days 8–9, 862,792 transactions (956 laundering) · XGBoost with vs without past-only graph features, at half of cases caught · trained on the past, scored on the future. Drift result: Elliptic++ Bitcoin data.</p>
     <section class="spread" data-side="L" aria-labelledby="p3">
       <div class="stage">
         <div class="cam">
@@ -232,22 +234,22 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 50; pointer-event
           <div class="lcd" aria-hidden="true"><span class="fig">[the excess-return confidence-interval plot]</span><span class="osd">▶ 3/4</span><span class="file">financial-ml-regime-analysis</span></div>
         </div>
         <p class="slug caption">financial-ml-regime-analysis</p>
-        <p class="foot"><b>* Breaks on:</b> no edge: both models trail their benchmark, and the returns model’s worst drawdown was −50%.</p>
+        <p class="foot"><b>* Where it fails:</b> both models trail their benchmark, and the returns model’s worst drawdown was −50%.</p>
       </div>
       <div class="copy">
         <h2 id="p3">It didn’t beat holding.</h2>
         <p class="slug">financial-ml-regime-analysis</p>
-        <p class="what">XGBoost trading strategies tested across market regimes with walk-forward validation.</p>
+        <p class="what">An XGBoost model that decides each day whether to hold one Indonesian stock or stay in cash.</p>
         <div class="facts">
-          <div class="works"><div class="glass-badge"><strong>−5</strong><span>bps/day</span></div><span class="gloss">vs holding, after costs</span></div>
-          <p class="breaks"><b>Breaks on:</b> no edge: both models trail their benchmark, and the returns model’s worst drawdown was −50%.</p>
+          <div class="works"><div class="glass-badge"><strong>−5</strong><span>bps/day</span></div><span class="gloss">about −0.05% a day vs holding, after costs</span></div>
+          <p class="breaks"><b>Where it fails:</b> both models trail their benchmark, and the returns model’s worst drawdown was −50%.</p>
         </div>
         <div class="actions">
-          <a class="glass glass-primary" href="#">Read the case study <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="glass glass-primary" href="#">Read the case study<span class="vh">: financial regime analysis</span> <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </div>
     </section>
-    <p class="legal spot">Sony Cyber-shot DSC-W1 render from “Camara Sony (Sony DSC-W1)” by ezequielg, <a href="https://sketchfab.com/3d-models/none-df5ecc1ede2f464687b39d2ca5844292">CC BY, via Sketchfab</a>.</p>
+    <p class="legal spot">Method: KEEN, one small IDX stock · 816 out-of-sample days, Jun 2022 – Oct 2025, walk-forward · XGBoost, hold or cash each day · vs buy-and-hold scaled to the same time in the market, after IDX costs; the 95% interval includes zero.</p>
     <section class="spread" data-side="R" aria-labelledby="p4">
       <div class="stage">
         <div class="cam">
@@ -255,7 +257,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 50; pointer-event
           <div class="lcd" aria-hidden="true"><span class="fig">[norman-warning.png, cropped to the “five” vs “seven” claims]</span><span class="osd">▶ 4/4</span><span class="file">double-take</span></div>
         </div>
         <p class="slug caption">double-take</p>
-        <p class="foot"><b>* Breaks on:</b> missed 3 of 12: twice, rewriting a “why” question dropped the year; once, both answers were wrong the same way.</p>
+        <p class="foot"><b>* Where it fails:</b> it missed 3 of 12. Twice, rewriting a “why” question dropped the year; once, both answers were wrong the same way.</p>
       </div>
       <div class="copy">
         <h2 id="p4">Catch the false premise.</h2>
@@ -263,17 +265,18 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 50; pointer-event
         <p class="what">A study assistant that re-asks leading questions neutrally and warns students when the AI’s answers disagree.</p>
         <div class="facts">
           <div class="works"><div class="glass-badge"><strong>9 of 12</strong></div><span class="gloss">false premises caught</span></div>
-          <p class="breaks"><b>Breaks on:</b> missed 3 of 12: twice, rewriting a “why” question dropped the year; once, both answers were wrong the same way.</p>
+          <p class="breaks"><b>Where it fails:</b> it missed 3 of 12. Twice, rewriting a “why” question dropped the year; once, both answers were wrong the same way.</p>
         </div>
         <div class="actions">
-          <a class="glass glass-primary" href="#">Read the case study <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="glass glass-primary" href="#">Read the case study<span class="vh">: double-take</span> <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <a class="glass" href="https://double-take-tawny.vercel.app/check?run=1">Try the saved runs <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </div>
     </section>
-    <p class="legal spot">Sony Cyber-shot DSC-W1 render from “Camara Sony (Sony DSC-W1)” by ezequielg, <a href="https://sketchfab.com/3d-models/none-df5ecc1ede2f464687b39d2ca5844292">CC BY, via Sketchfab</a>.</p>
+    <p class="legal spot">Method: 12 false-premise course questions, prompts frozen before any result · gpt-oss-120b answers the leading and a neutral version; a judge compares the main claims · no false alarms on these 12.</p>
     <section class="contact" aria-labelledby="contact">
       <h2 id="contact">Get in touch.</h2>
+      <p class="avail">Final-year CS, University of Birmingham × UGM. Looking for software engineering, quant and ML roles from summer 2027.</p>
       <div class="actions">
         <a class="glass glass-primary" href="mailto:abhinawap@hotmail.com">Email <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <a class="glass" href="https://www.linkedin.com/in/bambang-abhinawa-pinakasakti">LinkedIn <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -281,7 +284,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 50; pointer-event
       </div>
     </section>
     <footer class="legal">
-      Hero: Jaguar XJ220 1991 by Comrade1280, <a href="https://sketchfab.com/3d-models/jaguar-xj220-1991-d99bb7b0fc0e4e3c9553246679dd067f">CC BY 4.0, via Sketchfab</a>. Sky: Poly Haven, CC0. © 2026 PINAKASAKTI
+      Jaguar XJ220 1991 by Comrade1280, <a href="https://sketchfab.com/3d-models/jaguar-xj220-1991-d99bb7b0fc0e4e3c9553246679dd067f">CC BY 4.0, via Sketchfab</a>. “Camara Sony (Sony DSC-W1)” by ezequielg, <a href="https://sketchfab.com/3d-models/none-df5ecc1ede2f464687b39d2ca5844292">CC BY, via Sketchfab</a>. Sky: Poly Haven, CC0. © 2026 PINAKASAKTI
     </footer>
   </div>
 </main>
