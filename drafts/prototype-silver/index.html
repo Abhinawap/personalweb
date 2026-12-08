@@ -1,0 +1,309 @@
+<!doctype html>
+<!--
+  PROTOTYPE v3, throw away. Question: how do the repo label, tagline headline, success badge,
+  "breaks on" line and camera screen sit together? Three spread layouts via ?variant=A|B|C,
+  wordmark via ?mark=serif|sans. Bar at the bottom, or ← → keys (M toggles the wordmark).
+  v2 (one spread) kept at v2-single-spread.html.
+  Previous note: v2, throw away. Answer to: "v1 looks like Word/PPT figures bunched together, not Frutiger Aero."
+  v1 is kept at v1.html (?variant=A|B|C) for comparison.
+  What changed: the page is one lit environment (sky, then water, then light), not objects on a flat page;
+  glass has a curved gloss and light from below; type is light humanist, not heavy grotesk;
+  silver lives in rims and the glass shelf, the way Vista/Zune chrome did.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aero prototype · PINAKASAKTI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600&family=Encode+Sans:wdth,wght@125,600&family=Roboto+Serif:opsz,wdth,wght@8..144,50..150,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="glass.css">
+<style>
+:root {
+  --navy: #0B1F44; --ink-2: #24406A;
+  --aqua: #86CED1; --tint: #BFE6E7; --turq: #00799B;
+  --sky-edge: #8FCFF6;           /* sampled from the bottom edge of the hero render */
+  --sans: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --serif: "Roboto Serif", Georgia, serif;
+}
+* { box-sizing: border-box; }
+html { background: #EEF8F9; color: var(--navy); }
+body { margin: 0; font: 400 1.0625rem/1.6 var(--sans); }
+::selection { background: var(--tint); color: var(--navy); }
+a:focus-visible { outline: 2px solid var(--turq); outline-offset: 3px; }
+img { display: block; max-width: 100%; height: auto; }
+
+/* print grain over everything (DECISIONS › Print feel) */
+body::after { content: ""; position: fixed; inset: 0; z-index: 50; pointer-events: none; opacity: .07; mix-blend-mode: multiply;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+/* ---------- header: wordmark + one glass bar floating over the sky ---------- */
+.site-head { position: fixed; inset: 0 0 auto; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px clamp(16px, 4vw, 48px); }
+.wordmark { font: 800 1.1rem/1 var(--serif); font-variation-settings: "wdth" 150; letter-spacing: .05em; color: var(--navy); text-decoration: none; text-shadow: 0 1px 0 rgba(255,255,255,.6); }
+.site-head nav { display: flex; gap: 4px; padding: 4px; }
+
+/* ---------- hero: the render is the page's sky and water ---------- */
+.hero { position: relative; }
+.hero::after { content: ""; position: absolute; inset: auto 0 0; height: 14%; pointer-events: none; background: linear-gradient(180deg, rgba(143,207,246,0), var(--sky-edge)); }
+.hero img { width: 100%; height: min(84vh, 860px); min-height: 480px; object-fit: cover; object-position: 50% 32%; }
+.hero-copy { position: absolute; left: clamp(16px, 6vw, 96px); top: clamp(88px, 12vh, 120px); }
+.hero-copy h1 { margin: 0; max-width: 23ch; font: 300 clamp(1.8rem, 3.1vw, 2.9rem)/1.1 var(--sans); letter-spacing: -.01em; text-wrap: balance; }
+.hero-copy h1 b { font-weight: 600; }
+
+/* ---------- the water continues below the render ---------- */
+.lagoon {
+  position: relative; overflow: hidden;
+  background:
+    radial-gradient(60% 40% at 22% 38%, rgba(255,255,255,.75), rgba(255,255,255,0) 70%),
+    radial-gradient(40% 30% at 85% 70%, rgba(255,255,255,.45), rgba(255,255,255,0) 70%),
+    linear-gradient(180deg, var(--sky-edge) 0%, #A9DCEB 18%, var(--tint) 42%, #E2F3F4 78%, #EEF8F9 100%);
+}
+
+.spread { position: relative; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: clamp(32px, 6vw, 96px); padding: clamp(48px, 6vw, 88px) clamp(16px, 6vw, 96px) clamp(24px, 3vw, 40px); max-width: 1440px; margin: 0 auto; }
+
+/* the camera stands in the light with its own baked contact shadow */
+.stage { position: relative; }
+.cam { position: relative; aspect-ratio: 1478 / 1117; }
+.cam img { position: absolute; width: 173.2%; max-width: none; left: -35.3%; top: -16.8%; }
+.cam .lcd { position: absolute; left: 21%; top: 36%; width: 42%; height: 40%; display: grid; place-items: center; text-align: center; font: 400 .8rem/1.35 var(--sans); letter-spacing: .04em; color: #B9C6D6; background: #000; }
+
+/* ---------- spread slots (shared) ---------- */
+.spread[data-side="R"] .stage { order: 2; }
+.spread[data-side="R"] { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+.spread[data-side="R"] .cam img { transform: scaleX(-1); left: -37.9%; } /* stand-in for the mirrored studio shot */
+.spread[data-side="R"] .cam .lcd { left: 37%; }
+.lagoon > .spread:first-child { padding-top: 48px; }
+.cam .lcd { overflow: hidden; }
+.lcd .fig { padding: 0 12%; }
+.lcd .osd { position: absolute; top: 7%; right: 6%; font: 600 .78rem/1 var(--sans); letter-spacing: .06em; color: #E8F4F5; font-variant-numeric: tabular-nums; }
+.lcd .file { position: absolute; left: 6%; bottom: 7%; font: 600 .66rem/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: #E8F4F5; display: none; }
+
+.copy h2 { margin: 0; font: 300 clamp(2.1rem, 3.6vw, 3.3rem)/1.05 var(--sans); letter-spacing: -.015em; text-wrap: balance; }
+.copy h2 b { font-weight: 600; }
+.copy h2 .tbd { font-weight: 300; color: #5A7396; }
+.slug { margin: 0; font: 600 .74rem/1.2 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: #2E4466; }
+.glass-badge strong { font: 600 1.6rem/1 var(--sans); font-variant-numeric: tabular-nums; letter-spacing: -.01em; white-space: nowrap; }
+.glass-badge span { font: 600 .74rem/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; }
+.works { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; }
+.what { margin: 0 0 22px; max-width: 44ch; font: 400 1.05rem/1.5 var(--sans); color: var(--ink-2); }
+[data-v="A"] .copy .slug { margin-bottom: 14px; }
+.gloss { font: 600 .95rem/1.3 var(--sans); color: var(--ink-2); }
+.breaks { margin: 0; max-width: 46ch; font: 400 1rem/1.55 var(--sans); color: var(--ink-2); }
+.breaks b { font-weight: 600; color: var(--navy); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.glass svg { width: 1em; height: 1em; }
+.foot, .caption { display: none; }
+[data-v="B"] .what, [data-v="C"] .what { display: none; }
+
+/* A · model label: tagline, small tracked repo name under it (Cyber-shot over DSC-W1), then badge, limit, CTA in one column */
+[data-v="A"] .copy { display: grid; gap: 0; }
+[data-v="A"] .copy .slug { margin: 14px 0 0; }
+[data-v="A"] .works { margin-bottom: 16px; }
+[data-v="A"] .breaks { margin-bottom: 30px; padding-top: 14px; position: relative; }
+[data-v="A"] .breaks::before { content: ""; position: absolute; top: 0; left: 0; width: min(100%, 22rem); height: 1px; background: linear-gradient(90deg, #A3AAB2, rgba(163,170,178,0)); }
+
+/* B · works / breaks pair: the two facts side by side with equal weight; repo name captions the camera */
+[data-v="B"] .copy .slug { display: none; }
+[data-v="B"] .caption { display: block; margin: 10px 0 0; text-align: center; }
+[data-v="B"] .copy h2 { margin-bottom: 32px; }
+[data-v="B"] .facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0; margin-bottom: 32px; }
+[data-v="B"] .works { flex-direction: column; align-items: flex-start; gap: 10px; padding-right: 24px; }
+[data-v="B"] .breaks { padding-left: 24px; border-left: 1px solid #A3AAB2; font-size: .95rem; }
+[data-v="B"] .breaks b { display: block; margin-bottom: 4px; font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; }
+
+/* C · ad footnote: badge carries an asterisk, the limit is printed as the ad's disclaimer under the camera; repo name is the playback file name on the LCD */
+[data-v="C"] .copy .slug, [data-v="C"] .copy .breaks { display: none; }
+[data-v="C"] .lcd .file { display: block; }
+[data-v="C"] .foot { display: block; margin: 14px auto 0; max-width: 44ch; font: 400 .9rem/1.5 var(--sans); color: var(--ink-2); }
+[data-v="C"] .foot b { font-weight: 600; color: var(--navy); }
+[data-v="C"] .copy h2 { margin-bottom: 28px; }
+[data-v="C"] .works { margin-bottom: 32px; }
+[data-v="C"] .glass-badge strong::after { content: "*"; font-weight: 400; margin-left: .1em; }
+
+/* wordmark switch (F12) */
+[data-mark="sans"] .wordmark { font: 600 1.05rem/1 "Encode Sans", var(--sans); font-variation-settings: "wdth" 125; letter-spacing: .14em; }
+
+.proto-bar { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 99; display: flex; align-items: center; gap: 4px; padding: 6px; border-radius: 999px; background: #111; color: #fff; font: 600 13px/1 system-ui, sans-serif; box-shadow: 0 6px 20px rgba(0,0,0,.35); white-space: nowrap; }
+.proto-bar button { all: unset; cursor: pointer; padding: 8px 12px; border-radius: 999px; }
+.proto-bar button:hover, .proto-bar button:focus-visible { background: #333; }
+
+/* fine-print legal strip, ad style */
+.legal { position: relative; max-width: 1440px; margin: 0 auto; padding: 18px clamp(16px, 6vw, 96px) 40px; font: 400 .72rem/1.6 var(--sans); color: #34496A; }
+.legal a { color: inherit; text-underline-offset: 2px; }
+.spread + .legal.spot { padding-top: 0; padding-bottom: clamp(32px, 5vw, 64px); }
+.spread + .legal.spot::before { display: none; }
+.contact { max-width: 1440px; margin: 0 auto; padding: clamp(48px, 7vw, 96px) clamp(16px, 6vw, 96px) clamp(48px, 6vw, 80px); text-align: center; }
+.contact h2 { margin: 0 0 24px; font: 300 clamp(2.1rem, 3.6vw, 3.3rem)/1.05 var(--sans); letter-spacing: -.015em; }
+.contact .actions { justify-content: center; }
+.legal:not(.spot)::before { content: ""; position: absolute; top: 0; left: clamp(16px, 6vw, 96px); right: clamp(16px, 6vw, 96px); height: 1px; background: linear-gradient(90deg, rgba(149,155,163,0), #A3AAB2 20%, #A3AAB2 80%, rgba(149,155,163,0)); }
+
+@media (max-width: 760px) {
+  .site-head { position: absolute; padding: 12px 16px; gap: 8px; }  /* F9: one row, scrolls away */
+  .wordmark { font-size: .9rem; }
+}
+@media (max-width: 400px) {  /* F5: header row fits 360–390 with a classic scrollbar */
+  .site-head { padding-inline: 12px; }
+  [data-mark="sans"] .wordmark { letter-spacing: .06em; font-size: .85rem; }
+  .site-head nav { padding: 2px; gap: 0; }
+  .site-head nav a { padding-inline: .55em; }
+}
+@media (max-width: 760px) {
+  .site-head nav a { padding-inline: .75em; font-size: .82rem; }  /* height comes from .glass min-height: 44px */
+  .hero img { height: 66svh; min-height: 440px; object-position: 14% 50%; }  /* F2: nose-to-cabin crop */
+  .hero-copy { top: 76px; left: 16px; right: 16px; }
+  .hero-copy h1 { font-size: 1.75rem; max-width: 15ch; }
+  .spread { grid-template-columns: 1fr; padding-top: 48px; }
+  /* F3: crop in on the screen so the LCD fills ~70% of the column; the body bleeds off (lagoon clips it) */
+  .cam { width: 170%; margin-left: -21.4%; }
+  .spread[data-side="R"] .cam { margin-left: -48.6%; }
+  .copy { order: -1; }
+  .spread[data-side="R"] { grid-template-columns: 1fr; }
+  [data-v="B"] .facts { grid-template-columns: 1fr; gap: 16px; }
+  [data-v="B"] .breaks { padding: 14px 0 0; border-left: 0; border-top: 1px solid #A3AAB2; }
+}
+</style>
+</head>
+<body>
+<header class="site-head">
+  <a class="wordmark" href="#">PINAKASAKTI</a>
+  <nav class="glass-bar" aria-label="Main">
+    <a class="glass" href="#" aria-current="page">Work</a>
+    <a class="glass" href="#">Experience</a>
+    <a class="glass" href="#">About</a>
+  </nav>
+</header>
+<main>
+  <section class="hero">
+    <img src="hero-wide.png" alt="Jaguar XJ220 standing in still turquoise water under a clear sky" width="2560" height="1440">
+    <div class="hero-copy"><h1>I build machine learning projects and <b>test where they fail.</b></h1></div>
+  </section>
+  <div class="lagoon">
+    <section class="spread" data-side="L" aria-labelledby="p1">
+      <div class="stage">
+        <div class="cam">
+          <img src="dsc-w1-rear.png" alt="" width="2560" height="1440">
+          <div class="lcd" aria-hidden="true"><span class="fig">[median example, 93.1% Dice: MRI crop with the predicted outline]</span><span class="osd">▶ 1/4</span><span class="file">brain-tumor-detection-ml</span></div>
+        </div>
+        <p class="slug caption">brain-tumor-detection-ml</p>
+        <p class="foot"><b>* Breaks on:</b> 13 of 352 scans score under 50%; on the worst, it outlines a ventricle and misses a small tumour.</p>
+      </div>
+      <div class="copy">
+        <h2 id="p1">See what the scan sees.</h2>
+        <p class="slug">brain-tumor-detection-ml</p>
+        <p class="what">A U-Net that outlines brain tumours on 2D MRI slices.</p>
+        <div class="facts">
+          <div class="works"><div class="glass-badge"><strong>88.8%</strong><span>Dice</span></div><span class="gloss">tumour-outline overlap</span></div>
+          <p class="breaks"><b>Breaks on:</b> 13 of 352 scans score under 50%; on the worst, it outlines a ventricle and misses a small tumour.</p>
+        </div>
+        <div class="actions">
+          <a class="glass glass-primary" href="#">Read the case study <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </section>
+    <p class="legal spot">Sony Cyber-shot DSC-W1 render from “Camara Sony (Sony DSC-W1)” by ezequielg, <a href="https://sketchfab.com/3d-models/none-df5ecc1ede2f464687b39d2ca5844292">CC BY, via Sketchfab</a>.</p>
+    <section class="spread" data-side="R" aria-labelledby="p2">
+      <div class="stage">
+        <div class="cam">
+          <img src="dsc-w1-rear.png" alt="" width="2560" height="1440">
+          <div class="lcd" aria-hidden="true"><span class="fig">[the laundering subgraph: one account fanning out to 29]</span><span class="osd">▶ 2/4</span><span class="file">mulegraph</span></div>
+        </div>
+        <p class="slug caption">mulegraph</p>
+        <p class="foot"><b>* Breaks on:</b> after a dark-market shutdown, every model’s F1 fell to near zero, and none of the four drift detectors warned.</p>
+      </div>
+      <div class="copy">
+        <h2 id="p2">Fewer alerts. Real cases.</h2>
+        <p class="slug">mulegraph</p>
+        <p class="what">Money-laundering detection trained on past transactions and tested on future ones, the way a bank has to run it.</p>
+        <div class="facts">
+          <div class="works"><div class="glass-badge"><strong>26 → 4.4</strong></div><span class="gloss">analyst alerts per real case</span></div>
+          <p class="breaks"><b>Breaks on:</b> after a dark-market shutdown, every model’s F1 fell to near zero, and none of the four drift detectors warned.</p>
+        </div>
+        <div class="actions">
+          <a class="glass glass-primary" href="#">Read the case study <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </section>
+    <p class="legal spot">Sony Cyber-shot DSC-W1 render from “Camara Sony (Sony DSC-W1)” by ezequielg, <a href="https://sketchfab.com/3d-models/none-df5ecc1ede2f464687b39d2ca5844292">CC BY, via Sketchfab</a>.</p>
+    <section class="spread" data-side="L" aria-labelledby="p3">
+      <div class="stage">
+        <div class="cam">
+          <img src="dsc-w1-rear.png" alt="" width="2560" height="1440">
+          <div class="lcd" aria-hidden="true"><span class="fig">[the excess-return confidence-interval plot]</span><span class="osd">▶ 3/4</span><span class="file">financial-ml-regime-analysis</span></div>
+        </div>
+        <p class="slug caption">financial-ml-regime-analysis</p>
+        <p class="foot"><b>* Breaks on:</b> no edge: both models trail their benchmark, and the returns model’s worst drawdown was −50%.</p>
+      </div>
+      <div class="copy">
+        <h2 id="p3">It didn’t beat holding.</h2>
+        <p class="slug">financial-ml-regime-analysis</p>
+        <p class="what">XGBoost trading strategies tested across market regimes with walk-forward validation.</p>
+        <div class="facts">
+          <div class="works"><div class="glass-badge"><strong>−5</strong><span>bps/day</span></div><span class="gloss">vs holding, after costs</span></div>
+          <p class="breaks"><b>Breaks on:</b> no edge: both models trail their benchmark, and the returns model’s worst drawdown was −50%.</p>
+        </div>
+        <div class="actions">
+          <a class="glass glass-primary" href="#">Read the case study <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </section>
+    <p class="legal spot">Sony Cyber-shot DSC-W1 render from “Camara Sony (Sony DSC-W1)” by ezequielg, <a href="https://sketchfab.com/3d-models/none-df5ecc1ede2f464687b39d2ca5844292">CC BY, via Sketchfab</a>.</p>
+    <section class="spread" data-side="R" aria-labelledby="p4">
+      <div class="stage">
+        <div class="cam">
+          <img src="dsc-w1-rear.png" alt="" width="2560" height="1440">
+          <div class="lcd" aria-hidden="true"><span class="fig">[norman-warning.png, cropped to the “five” vs “seven” claims]</span><span class="osd">▶ 4/4</span><span class="file">double-take</span></div>
+        </div>
+        <p class="slug caption">double-take</p>
+        <p class="foot"><b>* Breaks on:</b> missed 3 of 12: twice, rewriting a “why” question dropped the year; once, both answers were wrong the same way.</p>
+      </div>
+      <div class="copy">
+        <h2 id="p4">Catch the false premise.</h2>
+        <p class="slug">double-take</p>
+        <p class="what">A study assistant that re-asks leading questions neutrally and warns students when the AI’s answers disagree.</p>
+        <div class="facts">
+          <div class="works"><div class="glass-badge"><strong>9 of 12</strong></div><span class="gloss">false premises caught</span></div>
+          <p class="breaks"><b>Breaks on:</b> missed 3 of 12: twice, rewriting a “why” question dropped the year; once, both answers were wrong the same way.</p>
+        </div>
+        <div class="actions">
+          <a class="glass glass-primary" href="#">Read the case study <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="glass" href="https://double-take-tawny.vercel.app/check?run=1">Try the saved runs <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+    </section>
+    <p class="legal spot">Sony Cyber-shot DSC-W1 render from “Camara Sony (Sony DSC-W1)” by ezequielg, <a href="https://sketchfab.com/3d-models/none-df5ecc1ede2f464687b39d2ca5844292">CC BY, via Sketchfab</a>.</p>
+    <section class="contact" aria-labelledby="contact">
+      <h2 id="contact">Get in touch.</h2>
+      <div class="actions">
+        <a class="glass glass-primary" href="#">[Email] <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="glass" href="#">[LinkedIn] <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="glass" href="https://github.com/Abhinawap">GitHub <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </section>
+    <footer class="legal">
+      Hero: Jaguar XJ220 1991 by Comrade1280, <a href="https://sketchfab.com/3d-models/jaguar-xj220-1991-d99bb7b0fc0e4e3c9553246679dd067f">CC BY 4.0, via Sketchfab</a>. Sky: Poly Haven, CC0. © 2026 PINAKASAKTI
+    </footer>
+  </div>
+</main>
+<div class="proto-bar" role="toolbar" aria-label="Prototype variants">
+  <button type="button" data-step="-1" aria-label="Previous layout">←</button>
+  <output id="proto-label"></output>
+  <button type="button" data-step="1" aria-label="Next layout">→</button>
+  <button type="button" id="proto-mark" aria-label="Toggle wordmark font"></button>
+</div>
+<script>
+const V = { A: 'A · model label', B: 'B · works / breaks pair', C: 'C · ad footnote' }, keys = Object.keys(V);
+const url = () => new URL(location), save = u => history.replaceState(null, '', u);
+const set = v => { if (!V[v]) v = 'A'; document.body.dataset.v = v; document.getElementById('proto-label').value = V[v];
+  const u = url(); u.searchParams.set('variant', v); save(u); };
+const mark = m => { m = m === 'serif' ? 'serif' : 'sans'; document.body.dataset.mark = m;
+  document.getElementById('proto-mark').textContent = 'mark: ' + m; const u = url(); u.searchParams.set('mark', m); save(u); };
+const step = d => set(keys[(keys.indexOf(document.body.dataset.v) + d + keys.length) % keys.length]);
+document.querySelectorAll('[data-step]').forEach(b => b.onclick = () => step(+b.dataset.step));
+document.getElementById('proto-mark').onclick = () => mark(document.body.dataset.mark === 'sans' ? 'serif' : 'sans');
+addEventListener('keydown', e => { if (e.target.closest('input,textarea,[contenteditable]')) return;
+  if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); if (e.key === 'm') mark(document.body.dataset.mark === 'sans' ? 'serif' : 'sans'); });
+const q = new URLSearchParams(location.search); set(q.get('variant')); mark(q.get('mark'));
+</script>
+</body>
+</html>

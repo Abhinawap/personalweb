@@ -1,0 +1,126 @@
+<!doctype html>
+<!--
+  PROTOTYPE v2, throw away. Answer to: "v1 looks like Word/PPT figures bunched together, not Frutiger Aero."
+  v1 is kept at v1.html (?variant=A|B|C) for comparison.
+  What changed: the page is one lit environment (sky, then water, then light), not objects on a flat page;
+  glass has a curved gloss and light from below; type is light humanist, not heavy grotesk;
+  silver lives in rims and the glass shelf, the way Vista/Zune chrome did.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aero prototype · PINAKASAKTI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600&family=Roboto+Serif:opsz,wdth,wght@8..144,50..150,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="glass.css">
+<style>
+:root {
+  --navy: #0B1F44; --ink-2: #24406A;
+  --aqua: #86CED1; --tint: #BFE6E7; --turq: #00799B;
+  --sky-edge: #8FCFF6;           /* sampled from the bottom edge of the hero render */
+  --sans: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --serif: "Roboto Serif", Georgia, serif;
+}
+* { box-sizing: border-box; }
+html { background: #EEF8F9; color: var(--navy); }
+body { margin: 0; font: 400 1.0625rem/1.6 var(--sans); }
+::selection { background: var(--tint); color: var(--navy); }
+a:focus-visible { outline: 2px solid var(--turq); outline-offset: 3px; }
+img { display: block; max-width: 100%; height: auto; }
+
+/* print grain over everything (DECISIONS › Print feel) */
+body::after { content: ""; position: fixed; inset: 0; z-index: 50; pointer-events: none; opacity: .07; mix-blend-mode: multiply;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+/* ---------- header: wordmark + one glass bar floating over the sky ---------- */
+.site-head { position: fixed; inset: 0 0 auto; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px clamp(16px, 4vw, 48px); }
+.wordmark { font: 800 1.1rem/1 var(--serif); font-variation-settings: "wdth" 150; letter-spacing: .05em; color: var(--navy); text-decoration: none; text-shadow: 0 1px 0 rgba(255,255,255,.6); }
+.site-head nav { display: flex; gap: 4px; padding: 4px; }
+
+/* ---------- hero: the render is the page's sky and water ---------- */
+.hero { position: relative; }
+.hero::after { content: ""; position: absolute; inset: auto 0 0; height: 14%; pointer-events: none; background: linear-gradient(180deg, rgba(143,207,246,0), var(--sky-edge)); }
+.hero img { width: 100%; height: min(92vh, 900px); min-height: 480px; object-fit: cover; object-position: 50% 32%; }
+.hero-copy { position: absolute; left: clamp(16px, 6vw, 96px); top: clamp(88px, 12vh, 120px); }
+.hero-copy h1 { margin: 0; max-width: 23ch; font: 300 clamp(1.8rem, 3.1vw, 2.9rem)/1.1 var(--sans); letter-spacing: -.01em; text-wrap: balance; }
+.hero-copy h1 b { font-weight: 600; }
+
+/* ---------- the water continues below the render ---------- */
+.lagoon {
+  position: relative; overflow: hidden;
+  background:
+    radial-gradient(60% 40% at 22% 38%, rgba(255,255,255,.75), rgba(255,255,255,0) 70%),
+    radial-gradient(40% 30% at 85% 70%, rgba(255,255,255,.45), rgba(255,255,255,0) 70%),
+    linear-gradient(180deg, var(--sky-edge) 0%, #A9DCEB 18%, var(--tint) 42%, #E2F3F4 78%, #EEF8F9 100%);
+}
+
+.spread { position: relative; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: clamp(32px, 6vw, 96px); padding: clamp(80px, 12vw, 160px) clamp(16px, 6vw, 96px) clamp(64px, 9vw, 120px); max-width: 1440px; margin: 0 auto; }
+
+/* the camera stands in the light with its own baked contact shadow */
+.stage { position: relative; }
+.cam { position: relative; aspect-ratio: 1478 / 1117; }
+.cam img { position: absolute; width: 173.2%; max-width: none; left: -35.3%; top: -16.8%; }
+.cam .lcd { position: absolute; left: 21%; top: 36%; width: 42%; height: 40%; display: grid; place-items: center; text-align: center; font: 400 .8rem/1.35 var(--sans); letter-spacing: .04em; color: #B9C6D6; background: #000; }
+
+.copy h2 { margin: 0 0 .25em; font: 300 clamp(2rem, 3.2vw, 2.9rem)/1.05 var(--sans); letter-spacing: -.01em; }
+.copy .tag { margin: 0 0 1.5em; font: 600 1.15rem/1.35 var(--sans); color: var(--ink-2); }
+.copy .glass-badge { margin-bottom: 1.6em; }
+.glass-badge strong { font: 600 1.75rem/1 var(--sans); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.glass-badge span { font: 600 .8rem/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; }
+.copy p.body { margin: 0 0 1.8em; color: var(--ink-2); max-width: 44ch; }
+
+/* fine-print legal strip, ad style */
+.legal { position: relative; max-width: 1440px; margin: 0 auto; padding: 18px clamp(16px, 6vw, 96px) 40px; font: 400 .72rem/1.6 var(--sans); color: #34496A; }
+.legal a { color: inherit; text-underline-offset: 2px; }
+.legal::before { content: ""; position: absolute; top: 0; left: clamp(16px, 6vw, 96px); right: clamp(16px, 6vw, 96px); height: 1px; background: linear-gradient(90deg, rgba(149,155,163,0), #A3AAB2 20%, #A3AAB2 80%, rgba(149,155,163,0)); }
+
+@media (max-width: 760px) {
+  .site-head { flex-wrap: wrap; padding: 12px 16px; gap: 10px; }
+  .site-head .glass { padding: .55em .9em .6em; font-size: .85rem; }
+  .hero img { height: 78vh; object-position: 30% 40%; }
+  .hero-copy { position: static; padding: 28px clamp(16px, 6vw, 96px) 0; background: var(--sky-edge); }
+  .hero-copy h1 { font-size: 2rem; }
+  .spread { grid-template-columns: 1fr; padding-top: 64px; }
+  .copy { order: -1; }
+}
+</style>
+</head>
+<body>
+<header class="site-head">
+  <a class="wordmark" href="#">PINAKASAKTI</a>
+  <nav class="glass-bar" aria-label="Main">
+    <a class="glass" href="#" aria-current="page">Work</a>
+    <a class="glass" href="#">Experience</a>
+    <a class="glass" href="#">About</a>
+  </nav>
+</header>
+<main>
+  <section class="hero">
+    <img src="hero-wide.png" alt="Jaguar XJ220 standing in still turquoise water under a clear sky" width="2560" height="1440">
+    <div class="hero-copy"><h1>I build machine learning projects and <b>test where they fail.</b></h1></div>
+  </section>
+  <div class="lagoon">
+    <section class="spread" aria-labelledby="p1">
+      <div class="stage">
+        <div class="cam">
+          <img src="dsc-w1-rear.png" alt="Sony Cyber-shot DSC-W1, rear view" width="2560" height="1440">
+          <div class="lcd" aria-hidden="true">project figure<br>goes on the LCD</div>
+        </div>
+      </div>
+      <div class="copy">
+        <h2 id="p1">brain-tumor-detection-ml</h2>
+        <p class="tag">See what the scan sees.</p>
+        <div class="glass-badge"><strong>88.8%</strong><span>Dice</span></div>
+        <p class="body">[Case-study summary. Real copy goes here; the prototype does not invent claims.]</p>
+        <a class="glass" href="#">Read the case study</a>
+      </div>
+    </section>
+    <footer class="legal">
+      Jaguar XJ220 1991 by Comrade1280, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Camara Sony (Sony DSC-W1) by ezequielg, CC BY. Models via Sketchfab. © 2026 PINAKASAKTI
+    </footer>
+  </div>
+</main>
+</body>
+</html>

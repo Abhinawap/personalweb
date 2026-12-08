@@ -1,0 +1,140 @@
+<!doctype html>
+<!--
+  PROTOTYPE, throw away. Question: where should Spa silver come back in palette B?
+  Three variants on one page, switch with ?variant=A|B|C or the bar at the bottom (← → keys).
+  The layout is held still on purpose (DECISIONS already fixes hero + spread); only where silver lives changes:
+  A = silver as hardware (bars, bezels), B = silver as hairlines, C = silver as a surface.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silver prototype · PINAKASAKTI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Roboto+Serif:opsz,wdth,wght@8..144,50..150,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="glass.css">
+<style>
+:root {
+  --haze: #F4F8FA; --navy: #0B1F44; --ink-2: #2E4364;
+  --aqua: #86CED1; --tint: #BFE6E7; --turq: #00799B;
+  --s-hi: #F3F5F7; --s-mid: #C8CDD3; --s-lo: #959BA3; --s-edge: #737981;
+  --metal: linear-gradient(180deg, #FBFCFD 0%, #E3E7EB 18%, #CBD0D6 52%, #D9DDE2 80%, #B9BFC6 100%);
+  --sans: Inter, "Segoe UI", system-ui, sans-serif;
+  --serif: "Roboto Serif", Georgia, serif;
+}
+* { box-sizing: border-box; }
+html { background: var(--haze); color: var(--navy); }
+body { margin: 0; font: 400 1rem/1.6 var(--sans); }
+::selection { background: var(--tint); color: var(--navy); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--turq); outline-offset: 3px; }
+img { display: block; max-width: 100%; height: auto; }
+
+/* ---------- shared structure ---------- */
+.site-head { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px clamp(16px, 4vw, 48px); }
+.wordmark { font: 800 1.15rem/1 var(--serif); font-variation-settings: "wdth" 150; letter-spacing: .04em; color: var(--navy); text-decoration: none; }
+.site-head nav { display: flex; gap: 8px; }
+
+.hero { position: relative; }
+.hero img { width: 100%; height: min(78vh, 820px); min-height: 420px; object-fit: cover; object-position: 50% 30%; }
+.hero-copy { position: absolute; left: clamp(16px, 5vw, 72px); top: clamp(20px, 5vh, 56px); max-width: 34ch; }
+.hero-copy h1 { margin: 0; font: 800 clamp(1.5rem, 2.9vw, 2.6rem)/1.08 var(--sans); letter-spacing: -.02em; text-wrap: balance; }
+
+.spread { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 5vw, 72px); padding: clamp(48px, 9vw, 120px) clamp(16px, 5vw, 72px); }
+.figure { position: relative; }
+.lcd-label { position: absolute; left: 30%; top: 36%; width: 31%; height: 42%; display: grid; place-items: center; font: 600 .7rem/1.3 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: #AEB6C2; background: #000; text-align: center; }
+.copy h2 { margin: 0 0 .15em; font: 800 clamp(1.6rem, 2.8vw, 2.4rem)/1.1 var(--sans); letter-spacing: -.015em; }
+.copy .tag { margin: 0 0 1.4em; font: 600 1.05rem/1.4 var(--sans); color: var(--ink-2); }
+.copy p.body { margin: 0 0 1.6em; color: var(--ink-2); max-width: 46ch; }
+.badge { display: inline-flex; flex-direction: column; padding: 10px 14px 9px; border-radius: 12px; background: var(--turq); color: #fff; margin-bottom: 1.4em; }
+.badge strong { font: 800 1.9rem/1 var(--sans); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.badge span { font: 600 .74rem/1.4 var(--sans); letter-spacing: .14em; text-transform: uppercase; }
+
+.legal { padding: 14px clamp(16px, 5vw, 72px) 96px; font: 400 .7rem/1.6 var(--sans); color: #4F5F78; }
+.legal a { color: inherit; text-underline-offset: 2px; }
+
+@media (max-width: 760px) {
+  .spread { grid-template-columns: 1fr; }
+  .copy { order: -1; }
+  .site-head { flex-wrap: wrap; padding-block: 10px; }
+  .site-head nav { gap: 4px; }
+  .site-head .glass { padding: .5em .8em; font-size: .7rem; letter-spacing: .08em; }
+  .hero-copy { max-width: none; right: 16px; }
+  .hero img { height: 64vh; object-position: 30% 40%; }
+}
+
+/* ---------- A: silver as hardware ---------- */
+[data-v="A"] .site-head { background: var(--metal); border-bottom: 1px solid var(--s-edge); box-shadow: inset 0 1px 0 #fff, 0 2px 6px rgba(11,31,68,.12); }
+[data-v="A"] .site-head nav { padding: 3px; border-radius: 999px; background: linear-gradient(180deg, var(--s-lo), var(--s-hi)); box-shadow: inset 0 1px 2px rgba(11,31,68,.35); }
+[data-v="A"] .badge { box-shadow: 0 0 0 3px var(--s-hi), 0 0 0 4px var(--s-lo), 0 3px 8px rgba(11,31,68,.2); }
+[data-v="A"] .legal { background: var(--metal); border-top: 1px solid var(--s-lo); box-shadow: inset 0 1px 0 #fff; color: #3F4D63; }
+
+/* ---------- B: silver as hairlines ---------- */
+[data-v="B"] .site-head { background: rgba(244,248,250,.82); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--s-mid); }
+[data-v="B"] .wordmark { padding-bottom: 4px; border-bottom: 2px solid var(--s-lo); }
+[data-v="B"] .spread { margin: clamp(24px, 4vw, 48px) clamp(16px, 4vw, 48px); padding-inline: clamp(16px, 4vw, 56px); border: 1px solid var(--s-mid); border-radius: 4px; box-shadow: inset 0 0 0 4px var(--haze), inset 0 0 0 5px var(--s-hi); }
+[data-v="B"] .badge { outline: 1px solid var(--s-lo); outline-offset: 3px; }
+[data-v="B"] .legal { border-top: 1px solid var(--s-mid); }
+
+/* ---------- C: silver as a surface ---------- */
+[data-v="C"] .site-head { background: rgba(244,248,250,.82); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+[data-v="C"] .spread { background: linear-gradient(180deg, #EEF1F4 0%, #D6DBE0 100%); border-top: 1px solid #fff; border-bottom: 1px solid var(--s-lo); }
+[data-v="C"] .copy .tag, [data-v="C"] .copy p.body { color: #263A5A; }
+[data-v="C"] .legal { background: #D6DBE0; color: #3A4860; }
+
+/* ---------- prototype switcher (not part of the design) ---------- */
+.proto-bar { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 99; display: flex; align-items: center; gap: 4px; padding: 6px; border-radius: 999px; background: #111; color: #fff; font: 600 13px/1 system-ui, sans-serif; box-shadow: 0 6px 20px rgba(0,0,0,.35); }
+.proto-bar button { all: unset; cursor: pointer; padding: 8px 12px; border-radius: 999px; }
+.proto-bar button:hover { background: #333; }
+.proto-bar output { padding: 0 8px; min-width: 15ch; text-align: center; }
+</style>
+</head>
+<body data-v="A">
+<header class="site-head">
+  <a class="wordmark" href="#">PINAKASAKTI</a>
+  <nav aria-label="Main">
+    <a class="glass" href="#" aria-current="page">Work</a>
+    <a class="glass" href="#">Experience</a>
+    <a class="glass" href="#">About</a>
+  </nav>
+</header>
+<main>
+  <section class="hero">
+    <img src="hero-wide.png" alt="Jaguar XJ220 standing in still turquoise water under a clear sky" width="2560" height="1440">
+    <div class="hero-copy"><h1>I build machine learning projects and test where they fail.</h1></div>
+  </section>
+  <section class="spread" aria-labelledby="p1">
+    <div class="figure">
+      <img src="dsc-w1-rear.png" alt="Sony Cyber-shot DSC-W1, rear view" width="2560" height="1440">
+      <div class="lcd-label" aria-hidden="true">project figure<br>goes on the LCD</div>
+    </div>
+    <div class="copy">
+      <h2 id="p1">brain-tumor-detection-ml</h2>
+      <p class="tag">See what the scan sees.</p>
+      <div class="badge"><strong>88.8%</strong><span>Dice</span></div>
+      <p class="body">[Case-study summary. Real copy goes here; the prototype does not invent claims.]</p>
+      <a class="glass" href="#">Read the case study</a>
+    </div>
+  </section>
+</main>
+<footer class="legal">
+  Jaguar XJ220 1991 by Comrade1280, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Camara Sony (Sony DSC-W1) by ezequielg, CC BY. Models via Sketchfab. © 2026 PINAKASAKTI
+</footer>
+
+<div class="proto-bar" role="toolbar" aria-label="Prototype variants">
+  <button type="button" data-step="-1" aria-label="Previous variant">←</button>
+  <output id="proto-label"></output>
+  <button type="button" data-step="1" aria-label="Next variant">→</button>
+</div>
+<script>
+const V = { A: 'A · hardware', B: 'B · hairline', C: 'C · surface' }, keys = Object.keys(V);
+const set = v => { if (!V[v]) v = 'A'; document.body.dataset.v = v; document.getElementById('proto-label').value = V[v];
+  const u = new URL(location); u.searchParams.set('variant', v); history.replaceState(null, '', u); };
+const step = d => set(keys[(keys.indexOf(document.body.dataset.v) + d + keys.length) % keys.length]);
+document.querySelectorAll('.proto-bar button').forEach(b => b.onclick = () => step(+b.dataset.step));
+addEventListener('keydown', e => { if (e.target.closest('input,textarea,[contenteditable]')) return;
+  if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
+set(new URLSearchParams(location.search).get('variant') || 'A');
+</script>
+</body>
+</html>
